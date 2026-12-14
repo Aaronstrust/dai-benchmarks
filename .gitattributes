@@ -1,0 +1,8 @@
+# Store every text file with LF so the bytes match what the site serves.
+* text=auto eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+NOTICE text eol=lf
