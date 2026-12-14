@@ -1,0 +1,143 @@
+{
+  "format": "damnit-benchmark-record",
+  "schema_version": 1,
+  "record_id": "record_dai_au1_a100_8b",
+  "title": "DAI-AU-1 kernel on an A100 80GB: DAI-8B-v1 training throughput, 512-token generation, 1,000-question score",
+  "owner": "Damnit AI LLC",
+  "generated_at": "2026-12-12T17:21:55Z",
+  "status": "PASS",
+  "model": "DAI-8B-v1",
+  "hardware_lock": {
+    "provider": "Azure Container Apps",
+    "workload_profile": "gpu-a100",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "gpu_uuid": "GPU-d33b14d3-139e-cfb6-1531-718c2e192a65",
+    "driver_version": "580.178.04",
+    "vram_total_mib": 81920,
+    "vcpus": 24,
+    "memory_gib": 220,
+    "region": "westus",
+    "replicas": 1
+  },
+  "weights": {
+    "base": "Qwen3-8B bf16",
+    "base_bytes": 16397433046,
+    "adapter_bytes": 698419728,
+    "adapter_sha256": "4e2a5bc95de012e14d6ea2fa10e067ddcfeb479ba4de08c214a91036c70bb337"
+  },
+  "training_throughput": {
+    "method": "identical LoRA SFT runs, seed 42, 153 optimiser steps of 16,384 tokens each, 2,506,752 tokens per run",
+    "tokens_per_run": 2506752,
+    "seq_len": 2048,
+    "batch": 4,
+    "grad_accum": 2,
+    "precision": "bf16",
+    "grad_checkpointing": true,
+    "rows": [
+      {
+        "run": "standard PyTorch, paged AdamW 8-bit",
+        "wall_clock_s": 837,
+        "tokens_per_second": 2994.9,
+        "peak_vram_mib": 33310
+      },
+      {
+        "run": "DAI-AU-1 fused AdamW kernel",
+        "wall_clock_s": 824,
+        "tokens_per_second": 3042.2,
+        "peak_vram_mib": 34080
+      }
+    ],
+    "kernel_speedup": 1.016,
+    "speedup_pct": 1.6,
+    "note": "Training throughput gain is small and real: 13 seconds saved over 837. The kernel's job is the optimiser step, and an 8B LoRA step is dominated by the forward and backward pass."
+  },
+  "generation": {
+    "decoding": "greedy, temperature 0",
+    "new_tokens": 512,
+    "warmup_runs": 3,
+    "timed_runs": 10,
+    "seconds": [
+      18.8707,
+      19.1938,
+      19.153,
+      18.6904,
+      19.0011,
+      19.0681,
+      19.2631,
+      18.8797,
+      18.7325,
+      18.8451
+    ],
+    "tokens_per_second_median": 27.03,
+    "tokens_per_second_mean": 26.99,
+    "model_load_s_from_share": 272.53,
+    "load_note": "Load time is the network file share reading 16.4 GB of weights, not GPU time."
+  },
+  "quality": {
+    "suite": "held-out 1,000-question suite, dai-v1-heldout-1k",
+    "suite_sha256": "d40deb15a792eb8d0f58a739c31c7090128d434fea597009f79619e74b976841",
+    "passed": 894,
+    "total": 1000,
+    "accuracy_pct": 89.4,
+    "per_category": {
+      "arithmetic": {
+        "passed": 289,
+        "n": 300
+      },
+      "sequence": {
+        "passed": 126,
+        "n": 150
+      },
+      "compare": {
+        "passed": 96,
+        "n": 100
+      },
+      "convert": {
+        "passed": 96,
+        "n": 100
+      },
+      "recall": {
+        "passed": 147,
+        "n": 150
+      },
+      "instruction": {
+        "passed": 100,
+        "n": 100
+      },
+      "honesty": {
+        "passed": 40,
+        "n": 100
+      }
+    }
+  },
+  "train_corpus": {
+    "rows": 62997,
+    "sha256": "18575ab7b575b546f85476cdb9b27c7ecb5e5a1cb47413c82876a2724fe40459"
+  },
+  "cost": {
+    "gpu_hourly_usd": 4.775,
+    "wall_hours": 0.78,
+    "compute_cost_usd": 3.73,
+    "token_cost_usd": 0.0,
+    "note": "One replica, 2,773 s of billed A100 time at the published westus rate. No metered API tokens."
+  },
+  "reproduce": {
+    "how": "Repeat both training runs with the same seed, corpus hash, step count and sequence length, then regenerate 512 tokens greedily after 3 warmup runs. Compare the corpus and suite hashes before comparing speeds."
+  },
+  "paired_metrics": {
+    "training_throughput": {
+      "baseline_tokens_per_second": 2994.9,
+      "optimized_tokens_per_second": 3042.2,
+      "speedup_x": 1.02,
+      "baseline_wall_clock_s": 837,
+      "optimized_wall_clock_s": 824,
+      "tokens_each": 2506752,
+      "hardware": "NVIDIA A100 80GB, seed 42"
+    },
+    "generation_throughput": {
+      "optimized_tokens_per_second": 27.03,
+      "baseline_tokens_per_second": null,
+      "note": "a stock-runtime baseline for the same 512-token prompt was not captured, so no ratio is claimed."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+DAI Benchmarks — public verification receipts
+Copyright (c) 2026 Damnit AI LLC, Milford, Kansas.
+
+This repository publishes measurement receipts and the two scripts that check
+them. You may copy, read and redistribute the JSON receipts and the scripts
+without asking, and you may cite the numbers with a link to this repository.
+
+This repository contains no kernel source code, no CUDA or C++ source, no model
+weight files, no training data and no server configuration. Nothing here grants a
+licence to the Damnit AI engine, the DAI kernels or any model container.
+
+The names DAMNIT AI LLC, Damnit AI, DAI-OS, DAI-AU-1, DAI-AU-PP-1 and DAI Shield
+are marks of Damnit AI LLC. No trademark right is granted by this repository.
+
+The receipts are measurements of one machine at one time. They are provided as
+recorded, without a warranty of fitness for a particular purpose.

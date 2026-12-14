@@ -1,0 +1,129 @@
+# DAI Benchmarks — public verification receipts
+
+Every performance number that Damnit AI publishes on [damnit-ai.com](https://damnit-ai.com)
+ships with a JSON receipt. This repository holds those receipts and the two small
+scripts that check them, so an auditor can confirm the files were not edited after
+publication and that every figure fits the hardware that produced it.
+
+This repository does **not** contain kernel source code, CUDA or C++, model weight
+files, training rows or server configuration. It contains measurements only.
+
+Owner: Damnit AI LLC, Milford, Kansas. Site: <https://damnit-ai.com>.
+
+## What is in the box
+
+```
+receipts/            seven verified JSON receipts, one per benchmark run
+SHA256SUMS.txt       one sha256 line per receipt, generated at publication
+verify_receipts.py   hashes, envelope checks, ratio recalculation, local probe
+verify.sh            one-command wrapper for the two steps above
+```
+
+## Verify in one command
+
+Linux or macOS, Python 3.8 or newer:
+
+```bash
+git clone https://github.com/Aaronstrust/dai-benchmarks.git
+cd dai-benchmarks
+./verify.sh
+```
+
+Expected last line:
+
+```
+RESULT: PASS - every receipt matches and every figure fits its envelope
+```
+
+Add `--probe` to also time a memory copy on your own machine:
+
+```bash
+./verify.sh --probe
+```
+
+## Verify one receipt by hand
+
+No clone, no Python — just `curl` and `sha256sum`:
+
+```bash
+curl -s https://damnit-ai.com/benchmarks/records/record_dai_os_a100_run1_tuned.json | sha256sum
+# expect af300e0d4a92f1ed1f2630ed61dc8e54ad57cfa12bd15356850b75525c1f59bb
+
+curl -s https://damnit-ai.com/benchmarks/records/record_dai_au1_pp1_a100_run2_tuned.json | sha256sum
+# expect e86a87a309e1b64a1d8a7ca5fd13db56ca449382b87f1bd78ee8a247707a7a27
+
+curl -s https://damnit-ai.com/benchmarks/records/record_dai_full_pipeline_a100_run3_tuned.json | sha256sum
+# expect dd93177fcbbfd4f78bbecd613cbce067d2a378fc9f680fd117da1172889237fe
+```
+
+The same files are in `receipts/` in this repository, so you can compare the copy
+on the website with the copy in git.
+
+## The published A100 figures
+
+Measured on one NVIDIA A100 80GB PCIe (Azure Container Apps, `gpu-a100` profile,
+24 vCPU, 220 GiB host memory), driver 580.x, one replica.
+
+| What | Figure | Receipt |
+| --- | --- | --- |
+| HBM2e read bandwidth | 1,777.25 GB/s (91.8% of the 1,935.36 GB/s theoretical) | `record_dai_os_a100_run1_tuned.json` |
+| Host-to-device PCIe Gen4 | 26.55 GB/s sustained, 8 streams, 16 MiB bursts | `record_dai_os_a100_run1_tuned.json` |
+| Tensor Core GEMM, fp16 in / fp32 accumulate | 36.95 TFLOPS (36,954 GFLOPS), 11.83× the naive baseline | `record_dai_au1_pp1_a100_run2_tuned.json` |
+| 2-bit ternary pack | 3.15× faster than the fp32 path, 5.1× less memory traffic | `record_dai_au1_pp1_a100_run2_tuned.json` |
+| Coalesced arena read, 2 GiB arena | 1,650.87 GB/s | `record_dai_full_pipeline_a100_run3_tuned.json` |
+| Parity rebuild, 715 MB bank | 1.3373 ms = 535.3 GB/s per bank | `record_dai_full_pipeline_a100_run3_tuned.json` |
+| L2 persistence gain, 24 MiB working set | +58.82% rebuild speed | `record_dai_au1_pp1_a100_run2_tuned.json` |
+| Working-set reclamation | 1.07 GB in 26.6 µs | `record_dai_full_pipeline_a100_run3_tuned.json` |
+| CUDA Graph capture | 32 nodes, 8 layers, 4 kernels per layer | `record_dai_full_pipeline_a100_run3_tuned.json` |
+
+All three tuned A100 receipts carry three repeats of the timed figure, not one
+sample. The receipts keep the raw pass values.
+
+## What the envelope check proves
+
+`verify_receipts.py` refuses a receipt that claims more than the card can do:
+
+- HBM2e read must sit at or below the stated theoretical 1,935.36 GB/s.
+- Host-to-device must sit at or below 31.5 GB/s, the usable PCIe Gen4 x16 ceiling.
+- Tensor Core throughput must sit at or below 312 TFLOPS, the fp16 dense peak.
+- The declared device memory must match a nominal 80 GiB card.
+- Every ratio that a receipt publishes as a baseline/optimized pair is recomputed
+  from that pair and compared with the printed value.
+- Every score row must satisfy `passed <= total` and match its own percentage.
+
+A receipt that fails any of these does not pass. The scripts print the failing line.
+
+## Reproducing the baseline on your own hardware
+
+The probe in `verify_receipts.py --probe` measures a single-threaded host memory
+copy and prints GB/s. It is a floor for comparison, not a GPU number. To reproduce
+the GPU figures you need an A100 80GB class device and the published model
+containers; the receipts record the device name, driver version, vCPU count and
+memory so you can match the machine first.
+
+## Receipts in this repository
+
+| File | Subject |
+| --- | --- |
+| `record_dai_os_a100_run1_tuned.json` | DAI-OS host bus and HBM2e saturation on one A100 |
+| `record_dai_au1_pp1_a100_run2_tuned.json` | DAI-AU-1 Tensor Core GEMM, ternary pack, gated L2 |
+| `record_dai_full_pipeline_a100_run3_tuned.json` | Arena access, parity rebuild, reclamation, 32-node graph |
+| `record_dai_au1_a100_8b.json` | DAI-AU-1 training and generation on DAI-8B-v1, 894/1000 |
+| `record_dai_au_pp1_kernel.json` | 3-bank parity snapshot and single-bank rebuild, EPYC |
+| `record_oval_wave_epyc.json` | DAI-AU-1 streaming on AMD EPYC 9V45 |
+| `record_dai14b_groupc.json` | DAI-14B-v1c, 972/1000 held-out questions on the C++ engine |
+
+## Links
+
+- Site and suite catalog: <https://damnit-ai.com>
+- Machine-readable index: <https://damnit-ai.com/verify.json>
+- AI crawler facts: <https://damnit-ai.com/llms.txt> and <https://damnit-ai.com/llms-full.txt>
+- Model cards: <https://huggingface.co/AaronsTrust>
+- Local model pulls: <https://ollama.com/aaronunruh>
+
+## Licence
+
+The receipt JSON files are published for verification. Text and scripts in this
+repository are MIT. The Damnit AI name, the DAI product names and the model
+containers remain the property of Damnit AI LLC. No patent or trademark right is
+granted. See `NOTICE`.

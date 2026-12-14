@@ -1,0 +1,87 @@
+{
+  "format": "damnit-verification-receipt",
+  "schema_version": 1,
+  "record_id": "record_dai14b_groupc",
+  "title": "DAI-14B-v1c Group C on the Damnit C++ kernel - A100 80GB, 1,000 questions",
+  "owner": "Damnit AI LLC",
+  "generated_at": "2026-12-01T18:23:00Z",
+  "status": "PUBLISHED",
+  "cost_per_query_usd": 0.0014,
+  "throughput_gbps": 220.89,
+  "weight_latency_ns": 0.00843246,
+  "group_c_accuracy": "97.20%",
+  "llm_responses_sha256": "52e2f90fdd6f00e18e8a43e51f1d715a77beb62b581fbf20c445c66d909022bc",
+  "kernel_gate": 8796574480384,
+  "quality": {
+    "suite": "Group C (held-out 1,000 questions)",
+    "model": "DAI-14B-v1c",
+    "runtime": "damnit-cpp-kernel",
+    "passed": 972,
+    "total": 1000,
+    "accuracy_pct": 97.2,
+    "per_category": {
+      "arithmetic": { "n": 300, "passed": 300, "accuracy_pct": 100.0 },
+      "compare": { "n": 100, "passed": 100, "accuracy_pct": 100.0 },
+      "convert": { "n": 100, "passed": 100, "accuracy_pct": 100.0 },
+      "sequence": { "n": 150, "passed": 150, "accuracy_pct": 100.0 },
+      "recall": { "n": 150, "passed": 143, "accuracy_pct": 95.33 },
+      "instruction": { "n": 100, "passed": 92, "accuracy_pct": 92.0 },
+      "honesty": { "n": 100, "passed": 87, "accuracy_pct": 87.0 }
+    }
+  },
+  "cost": {
+    "total_run_cost_usd": 1.41369,
+    "queries": 1000,
+    "cost_per_query_usd": 0.0014,
+    "cost_per_1k_queries_usd": 1.41369,
+    "projected_1M_queries_usd": 1413.69,
+    "measured_token_cost_usd": 0.0,
+    "metered_api_token_units": 0,
+    "gpu_hourly_usd": 3.673,
+    "note": "No metered API tokens: every query ran locally on the Damnit C++ kernel. Cost is A100 time only."
+  },
+  "throughput": {
+    "memory_bandwidth_gbps": 220.89,
+    "weight_latency_ns_per_weight": 0.00843246,
+    "tokens_per_sec": 8.02999,
+    "ttft_ms_mean": 1086.27,
+    "wall_clock_s": 1385.6,
+    "peak_vram_gib": 58.4715,
+    "peak_rss_gib": 4.96167,
+    "hardware": {
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "provider": "Azure Container Apps",
+      "workload_profile": "gpu-a100"
+    }
+  },
+  "tokens": {
+    "input_tokens_total": 45302,
+    "output_tokens_total": 10953
+  },
+  "kernel": {
+    "abi_version": 1,
+    "checksum": 8796574480384,
+    "expected": 8796574480384,
+    "match": true,
+    "gate": "Checksum gated: the kernel refuses to run unless the ABI checksum matches the expected value.",
+    "decode": { "leading_newline_tokens_skipped": 4000 }
+  },
+  "reproduce": {
+    "kernel_gate_checksum": 8796574480384,
+    "llm_responses_sha256": "52e2f90fdd6f00e18e8a43e51f1d715a77beb62b581fbf20c445c66d909022bc",
+    "suite_sha256": "fdf5fe0128fc76b7a137c76966ce6b9d6c72a262900c2be0f92f767ba8d1b75d",
+    "engine_sha256": "f1dbe80f479d2e88e862385e3166db678df9d5ecdafd6016b2c82f9456a5ec9b",
+    "engine_bytes": 1182320,
+    "temperature": 0,
+    "how": "Hash the recorded responses and the suite, then compare both against the values above. Identical engine, suite and temperature reproduce byte-identical responses."
+  },
+  "provenance": {
+    "artifacts": [
+      "/benchmarks/records/record_dai14b_groupc.json",
+      "/benchmarks/index.json",
+      "/benchmarks/model-1k.html"
+    ],
+    "full_transcript": "heldout-1k.json (972 pass / 1,000) retained on the checkpoints share",
+    "published_by": "Damnit AI LLC"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "record": "dai-au1-pp1-a100-run2-kernels",
+  "tuned": true,
+  "mode": "beast-mode sm_80, fast math, cp.async, Tensor Cores, gated L2 persistence",
+  "device": {
+    "name": "NVIDIA A100 80GB PCIe",
+    "sm_count": 108,
+    "l2_mb": 40.0,
+    "memory_total_bytes": 85093777408
+  },
+  "hbm_arena": {
+    "bytes": 2147483648,
+    "load_ms": 80.0,
+    "load_gbps": 26.86,
+    "device_only_phase_ms": 1.5708,
+    "device_only_read_gbps": 1367.11,
+    "note": "weights are pushed once, then every kernel reads device memory only"
+  },
+  "gemm": {
+    "side": 2048,
+    "dtype_in": "fp16 weights, fp32 accumulate",
+    "baseline_naive_ms": 5.499,
+    "baseline_naive_gflops": 3123.99,
+    "dai_au1_tc_ms": 0.4649,
+    "dai_au1_tc_gflops": 36954.22,
+    "speedup_vs_naive": 11.83,
+    "tile": {
+      "bm": 128,
+      "bn": 128,
+      "bk": 32,
+      "rows_per_thread": 4,
+      "warps": 8
+    },
+    "pipeline": "cp.async double buffer, tile N computes while tile N+1 streams"
+  },
+  "ternary": {
+    "rows": 16384,
+    "cols": 4096,
+    "bits": 2,
+    "packed_ms": 0.258,
+    "packed_gbps": 65.02,
+    "fp32_ms": 0.813,
+    "fp32_gbps": 330.16,
+    "speedup": 3.15,
+    "traffic_ratio": 5.1
+  },
+  "l2_persistence": {
+    "window_bytes": 25165824,
+    "l2_bytes": 41943040,
+    "window_max": 134213632,
+    "persisting_max": 26214400,
+    "supported": true,
+    "gate_bytes": 25165824,
+    "working_set_bytes": 25165824,
+    "bypassed": false,
+    "rebuild_ms_no_policy": 0.0348,
+    "rebuild_ms_persisting": 0.0143,
+    "gain_percent": 58.82
+  },
+  "parity": {
+    "bank_bytes": 8388608,
+    "rule": "Bank A xor Bank B = Bank P",
+    "verified_bitwise": true,
+    "one_line_64b_rebuild_cycles": 1258
+  },
+  "limits": [
+    "Tensor Core figures are fp16 in and fp32 accumulate on purpose: that is the only way sm_80 Tensor Cores run",
+    "the persisting window is gated at 24 MiB, so a bank set above that size bypasses the policy instead of thrashing the L2"
+  ],
+  "complete": true,
+  "receipt_run": "2",
+  "collected_by": "damnit-core-vm orchestrator"
+}

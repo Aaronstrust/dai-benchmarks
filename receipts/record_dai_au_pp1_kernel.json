@@ -1,0 +1,79 @@
+{
+  "format": "damnit-verification-receipt",
+  "schema_version": 1,
+  "record_id": "record_dai_au_pp1_kernel",
+  "title": "DAI-AU-PP-1 Kernel - 3-bank parity snapshot, single-bank rebuild, measured on real model containers",
+  "owner": "Damnit AI LLC",
+  "generated_at": "2026-12-12T17:41:51Z",
+  "status": "PUBLISHED",
+  "kernel": "DAI-AU-PP-1 (native, 3-bank XOR parity)",
+  "kernel_version": "1.0.0",
+  "kernel_sha256": "38a5df8f54a2d11b34630a73788eeae12efc752628299daa22868531e3b77d48",
+  "kernel_bytes": 54688,
+  "hardware": "AMD EPYC 9V45 (4 vCPU), no GPU",
+  "paired_metrics": {
+    "note": "baseline is the same binary on the same host with its portable path selected; optimized is the default path. Every ratio below is optimized divided by baseline at the same input size.",
+    "parity_build": {
+      "baseline_gbps": 14.93,
+      "optimized_gbps": 26.73,
+      "speedup_x": 1.79
+    },
+    "single_bank_rebuild": {
+      "baseline_gbps": 20.87,
+      "baseline_meaning": "re-read the source image and copy it again",
+      "optimized_gbps": 13.24,
+      "optimized_meaning": "rebuild the dropped bank from the other two",
+      "speedup_x": 0.63,
+      "note": "On this host the source re-read came from page cache, so the rebuild pair is reported but no advantage is claimed from it."
+    },
+    "transfer": {
+      "baseline_gbps": 20.87,
+      "optimized_gbps": 20.87,
+      "speedup_x": 1.0,
+      "note": "the one-copy transfer path is the same in both runs; it is listed so the pair is complete."
+    }
+  },
+  "tests": [
+    {
+      "input": "DAI-8B-v1 Q4 container",
+      "bytes": 4612504704,
+      "sha256": "1356ec56034b298f1f28869646ff65a431a396ad821f98b009d9ec785f93a250",
+      "transfer_gbps": 20.19,
+      "parity_build_gbps": 26.58,
+      "parity_build_gbps_baseline": 13.34,
+      "parity_build_speedup_x": 1.99,
+      "bank_a_rebuild_gbps": 12.13,
+      "bank_b_rebuild_gbps": 26.98,
+      "bank_p_rebuild_gbps": 26.62,
+      "source_reread_gbps": 20.19,
+      "sha256_match_normal": true,
+      "sha256_match_bank_a_drop": true,
+      "sha256_match_bank_b_drop": true,
+      "sha256_match_bank_p_drop": true,
+      "status": "PASS"
+    },
+    {
+      "input": "DAI-8B-v1 ternary container",
+      "bytes": 2052996096,
+      "sha256": "2508e435d1f486422477fa10d1c6dcf72ecf077fdb93dbb266cecafc4f9df348",
+      "transfer_gbps": 21.55,
+      "parity_build_gbps": 26.88,
+      "parity_build_gbps_baseline": 16.52,
+      "parity_build_speedup_x": 1.63,
+      "bank_a_rebuild_gbps": 14.35,
+      "bank_b_rebuild_gbps": 27.96,
+      "bank_p_rebuild_gbps": 23.89,
+      "source_reread_gbps": 21.55,
+      "sha256_match_normal": true,
+      "sha256_match_bank_a_drop": true,
+      "sha256_match_bank_b_drop": true,
+      "sha256_match_bank_p_drop": true,
+      "status": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "reproduce": {
+    "how": "Hash the input, check that the 3-bank parity matches, zero one bank, rebuild it, hash again, and compare. The kernel hash above is the binary that produced these numbers.",
+    "probe_note": "Probe time includes the portable SHA-256 over the whole input, so it measures the digest and not disk speed."
+  }
+}

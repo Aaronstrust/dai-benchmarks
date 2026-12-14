@@ -1,0 +1,32 @@
+{
+  "format": "damnit-verification-receipt",
+  "schema_version": 1,
+  "record_id": "record_oval_wave_epyc",
+  "title": "DAI-AU-1 Kernel Continuous Oval-Wave Flow - AMD EPYC 9V45 (4 vCPU), DAI-8B-v1",
+  "owner": "Damnit AI LLC",
+  "generated_at": "2026-12-11T22:50:09Z",
+  "status": "PUBLISHED",
+  "kernel": "DAI-AU-1 Kernel (native streaming build)",
+  "kernel_archive_sha256": "cb99700d0885e6153be5b249cbad520fa6eeb65fd76e10ef376563222bf06112",
+  "hardware": "AMD EPYC 9V45 (4 vCPU)",
+  "model": "DAI-8B-v1 (4.30 GiB DAIMOD01 Q4)",
+  "throughput_gbps": 13.33,
+  "harvested_gb": 366.57,
+  "harvest_duration_s": 27.5,
+  "weight_latency_ns": 0.04,
+  "speedup_vs_baseline": "13.75x weight-access latency (0.55 ns to 0.04 ns per weight)",
+  "boot_gate": "STRICT_OVERRIDE_VERIFIED: arena=OK oval_wave=OK",
+  "paired_metrics": {
+    "weight_access_latency": {
+      "baseline_ns_per_weight": 0.55,
+      "optimized_ns_per_weight": 0.04,
+      "speedup_x": 13.75,
+      "hardware": "AMD EPYC 9V45, 4 vCPU"
+    },
+    "stream_throughput": {
+      "optimized_gbps": 13.33,
+      "baseline_gbps": null,
+      "note": "the baseline build was not recorded for streaming throughput, so no ratio is claimed here."
+    }
+  }
+}

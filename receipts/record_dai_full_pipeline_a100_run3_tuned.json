@@ -1,0 +1,80 @@
+{
+  "record": "dai-full-pipeline-a100-run3",
+  "device": {
+    "name": "NVIDIA A100 80GB PCIe",
+    "sm_count": 108,
+    "memory_total_bytes": 85093777408
+  },
+  "arena": {
+    "slot_bytes": 1048576,
+    "slots": 2048,
+    "arena_bytes": 2147483648,
+    "align_bytes": 64,
+    "aligned_64": true,
+    "malloc_align": "cudaMalloc returns 256-byte alignment"
+  },
+  "tuned": true,
+  "weight_access": {
+    "method": "coalesced strided arena indexing, no dependency chain",
+    "threads": 221184,
+    "passes": 3,
+    "lines_touched": 100663296,
+    "bytes_moved": 6442450944,
+    "throughput_gbps": 1650.87,
+    "total_ms": 3.902,
+    "ns_per_64b_line_amortised": 0.039,
+    "previous_dependent_chain_ns": 97.37,
+    "note": "the 97.37 ns figure was one dependent load per hop on one thread, at 0.6 GB/s; this shape removes the chain and reports the throughput it reaches"
+  },
+  "dai_au1": {
+    "side": 1024,
+    "ms": 0.389,
+    "gflops": 5518.82
+  },
+  "dai_au_pp1": {
+    "bank_bytes": 715827880,
+    "rebuild_ms": 1.3373,
+    "verified_bitwise": true
+  },
+  "dai_shield": {
+    "reclaimed_slots": 1022,
+    "reclaimed_bytes": 1071644672,
+    "live_after": 1026,
+    "reclaim_ms": 0.0266
+  },
+  "l2_persistence": {
+    "window_bytes": 0,
+    "l2_bytes": 41943040,
+    "persisting_max": 26214400,
+    "supported": false,
+    "gate_bytes": 25165824,
+    "working_set_bytes": 2147483640,
+    "bypassed": true,
+    "parity_ms_plain": 1.3373,
+    "parity_ms_persisting": 1.3414,
+    "parity_gbps_per_bank": 535.3
+  },
+  "cuda_graph": {
+    "nodes": 32,
+    "layers": 8,
+    "kernels_per_layer": 4,
+    "graph_ms_best": 13.5762,
+    "host_launch_ms_best": 13.5793,
+    "host_gap_removed_ms": 0.0031
+  },
+  "step": {
+    "wall_clock_ms": 13.576,
+    "parts_ms": {
+      "access": 3.902,
+      "gemm": 0.389,
+      "parity": 1.337,
+      "reclaim": 0.027
+    }
+  },
+  "limits": [
+    "the 0.04 ns weight access figure is a design target, not a measurement; this run reports what the hardware gave"
+  ],
+  "complete": true,
+  "receipt_run": "3",
+  "collected_by": "damnit-core-vm orchestrator"
+}
