@@ -67,7 +67,7 @@ Measured on one NVIDIA A100 80GB PCIe (Azure Container Apps, `gpu-a100` profile,
 | What | Figure | Receipt |
 | --- | --- | --- |
 | HBM2e read bandwidth | 1,777.25 GB/s (91.8% of the 1,935.36 GB/s theoretical) | `record_dai_os_a100_run1_tuned.json` |
-| Host-to-device PCIe Gen4 | 26.55 GB/s sustained, 8 streams, 16 MiB bursts | `record_dai_os_a100_run1_tuned.json` |
+| Host-to-device PCIe Gen4 | 26.55 GB/s sustained | `record_dai_os_a100_run1_tuned.json` |
 | Tensor Core GEMM, fp16 in / fp32 accumulate | 36.95 TFLOPS (36,954 GFLOPS), 11.83× the naive baseline | `record_dai_au1_pp1_a100_run2_tuned.json` |
 | 2-bit ternary pack | 3.15× faster than the fp32 path, 5.1× less memory traffic | `record_dai_au1_pp1_a100_run2_tuned.json` |
 | Coalesced arena read, 2 GiB arena | 1,650.87 GB/s | `record_dai_full_pipeline_a100_run3_tuned.json` |
