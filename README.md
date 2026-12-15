@@ -71,8 +71,8 @@ Measured on one NVIDIA A100 80GB PCIe (Azure Container Apps, `gpu-a100` profile,
 | Tensor Core GEMM, fp16 in / fp32 accumulate | 36.95 TFLOPS (36,954 GFLOPS), 11.83× the naive baseline | `record_dai_au1_pp1_a100_run2_tuned.json` |
 | 2-bit ternary pack | 3.15× faster than the fp32 path, 5.1× less memory traffic | `record_dai_au1_pp1_a100_run2_tuned.json` |
 | Coalesced arena read, 2 GiB arena | 1,650.87 GB/s | `record_dai_full_pipeline_a100_run3_tuned.json` |
-| Parity rebuild, 715 MB bank | 1.3373 ms = 535.3 GB/s per bank | `record_dai_full_pipeline_a100_run3_tuned.json` |
-| L2 persistence gain, 24 MiB working set | +58.82% rebuild speed | `record_dai_au1_pp1_a100_run2_tuned.json` |
+| Parity rebuild, parity-protected block | 1.3373 ms = 535.3 GB/s per bank | `record_dai_full_pipeline_a100_run3_tuned.json` |
+| L2 persistence gain, cache-resident working set | +58.82% rebuild speed | `record_dai_au1_pp1_a100_run2_tuned.json` |
 | Working-set reclamation | 1.07 GB in 26.6 µs | `record_dai_full_pipeline_a100_run3_tuned.json` |
 | CUDA Graph capture | 32 nodes, 8 layers, 4 kernels per layer | `record_dai_full_pipeline_a100_run3_tuned.json` |
 
@@ -109,7 +109,7 @@ memory so you can match the machine first.
 | `record_dai_au1_pp1_a100_run2_tuned.json` | DAI-AU-1 Tensor Core GEMM, ternary pack, gated L2 |
 | `record_dai_full_pipeline_a100_run3_tuned.json` | Arena access, parity rebuild, reclamation, 32-node graph |
 | `record_dai_au1_a100_8b.json` | DAI-AU-1 training and generation on DAI-8B-v1, 894/1000 |
-| `record_dai_au_pp1_kernel.json` | 3-bank parity snapshot and single-bank rebuild, EPYC |
+| `record_dai_au_pp1_kernel.json` | fault-tolerant recovery snapshot and single-bank rebuild, EPYC |
 | `record_oval_wave_epyc.json` | DAI-AU-1 streaming on AMD EPYC 9V45 |
 | `record_dai14b_groupc.json` | DAI-14B-v1c, 972/1000 held-out questions on the C++ engine |
 
@@ -127,3 +127,16 @@ The receipt JSON files are published for verification. Text and scripts in this
 repository are MIT. The Damnit AI name, the DAI product names and the model
 containers remain the property of Damnit AI LLC. No patent or trademark right is
 granted. See `NOTICE`.
+
+## Hardware Fit & Model Selection Matrix (`damnit-ai.com`)
+
+| Hardware / Use Case | Recommended Model | Footprint | Verified Benchmark & Capabilities |
+| :--- | :--- | :--- | :--- |
+| **48 GB Workstation / Offline Flagship** | **DAI-70B-v1** | `22.7 GB` (2-bit ternary) / `40.9 GB` (Q4) | **97.6% (`976/1000`)** held-out accuracy, `100.0%` JSON schema compliance, zero cloud egress. |
+| **Legal, Medical & Compliance Grounding** | **DAI-14B-v1c** (`Pro`) | `9.0 GB` (Q4) / `3.3 GB` (ternary) | **92.2% (`922/1000`)** held-out, **91.1% source citation rate**, deliberate false-premise refusal. |
+| **32–48 GB Air-Gapped Enterprise Server** | **DAI-32B-v1** | `19.76 GB` (Q4) / `7.27 GB` (ternary) | **91.0% (`910/1000`)** terse & `90.9%` think, `17.5 tok/s` native C++ execution. |
+| **16 GB Workstation / Local Assistant** | **DAI-8B-v1** | `4.30 GB` (Q4) / `1.91 GB` (ternary) | **89.4% (`894/1000`)** held-out accuracy, fixed commercial license, zero per-token API fees. |
+| **8–16 GB Laptop / Edge Deployment** | **DAI-4B-v1** | `2.11 GB` (Q4) / `0.94 GB` (ternary) | **84.0% (`840/1000`)** held-out accuracy, `0.79 s` boot, offline execution. |
+| **Sub-1 GB Free Pipeline Trial** | **DAI-0.5B** | `398 MB` (Q4) | Free offline trial (`ollama run aaronunruh/dai-0.5b`), SHA-256 verified. |
+
+Full portal, commercial licensing (`AaronsTrust / DAI Systems`), and live verification receipts: **https://damnit-ai.com**
