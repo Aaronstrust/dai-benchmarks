@@ -182,3 +182,24 @@ has not been done yet.
 Testing on DAI-1.5T-v1-B200 and DAI-7.2T-v1-B200 has not been done yet. Their
 scores will be added when the tests are run. Model cards for every model:
 <https://huggingface.co/AaronsTrust>.
+
+## How DAI-3.1T-v1-B200 was scored
+
+The DAI-3.1T-v1-B200 score is a 100-row answer gate in terse mode. Every figure
+below comes from `receipts/record_dai3100b_b200_gate100.json` (SHA-256
+`bbc3f6ab39fa1456160405912e5c38f53d880ebfdbffb2c16bcd349089b3366c`).
+
+| Setting | Value |
+| --- | --- |
+| Model | DAI-3.1T-v1-B200, ~3.12T parameters, 3,356 layers |
+| Score | 97/100 (97.0%) terse; JSON schema 100%, grounding 97%, refusal 90%, obedience 100% |
+| Dataset | Citation answer-gate set (`dev.jsonl`), 100-row gate slice; each row holds the question and the cited pages |
+| Evaluation harness | `dai-gate2` citation answer-gate scorer (the same scorer as DAI-32B-v1): greedy decoding, terse budget 512 tokens, window 8,192 tokens, batch 8 |
+| Hardware | One NVIDIA B200 180 GB GPU, 180 GB host RAM |
+| Quantization | 4-bit load (BitsAndBytes NF4, double quant, bf16 compute); the receipt records the 4-bit envelope, 1,644.4 GB full-resident VRAM for the whole model |
+| Test time | 9,984.7 s, finished 2026-12-17T23:40:51.788396+00:00 |
+
+The harness scores each reply with mechanical checks only. A reply must be a
+JSON object with `answer` and `citations`. Each citation quote must appear on
+the page it names. A question the pages do not answer must be refused. The
+reply must obey the answer format. No judge model and no human score is used.
