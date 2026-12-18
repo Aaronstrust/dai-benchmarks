@@ -142,14 +142,14 @@ granted. See `NOTICE`.
 Full portal, commercial licensing (`AaronsTrust / DAI Systems`), and live verification receipts: **https://damnit-ai.com**
 
 ## Complete Model Ladder & Frontier B200 Receipts (0.5B to 7.2T)
-- **DAI-0.5B-v8**: 93.2% (932/1000) — `receipts/record_dai05b_v8_a100.json`
-- **DAI-1.5B-DUS**: 98.6% (986/1000) — `receipts/record_dai15b_dus_a100.json`
-- **DAI-4B-DUS**: 99.8% (998/1000) — `receipts/record_dai4b_dus_a100.json`
-- **DAI-8B-DUS**: 99.8% (998/1000) — `receipts/record_dai8b_dus_a100.json`
-- **DAI-14B Pro (v1c)**: 92.2% (922/1000 held-out; 91.1% citation rate) — `receipts/record_dai14b_groupc.json`
+- **DAI-0.5B-v8**: 93.2% (932/1000) â€” `receipts/record_dai05b_v8_a100.json`
+- **DAI-1.5B-DUS**: 98.6% (986/1000) â€” `receipts/record_dai15b_dus_a100.json`
+- **DAI-4B-DUS**: 99.8% (998/1000) â€” `receipts/record_dai4b_dus_a100.json`
+- **DAI-8B-DUS**: 99.8% (998/1000) â€” `receipts/record_dai8b_dus_a100.json`
+- **DAI-14B Pro (v1c)**: 92.2% (922/1000 held-out; 91.1% citation rate) â€” `receipts/record_dai14b_groupc.json`
 - **DAI-32B-v1**: 91.0% terse / 90.9% think (1,000-row suite; 7.27 GiB ternary)
 - **DAI-70B-v1**: 97.6% (976/1000 held-out; 100.0% JSON schema; 22.7 GB ternary)
-- **DAI-120B-v1-B200**: 96.7% terse (1,000 rows, 132L, single 180 GB B200) — `receipts/record_dai120b_b200_gate.json`
-- **DAI-700B-v1-B200**: 97.0% terse (~702B params, 808L, 100-row gate, single 180 GB B200 bounded-arena) — `receipts/record_dai700b_b200_gate100.json`
-- **DAI-3.1T-v1-B200**: 97.0% terse (~3.12T params, 3,356L, 100-row gate, single 180 GB B200 bounded-arena) — `receipts/record_dai3100b_b200_gate100.json`
-- **DAI-1.5T & DAI-7.2T (Custom Enterprise)**: Seam-trained & architecture-verified (1,692L / 7,724L) — `receipts/record_dai1500b_b200_heal.json`, `receipts/record_dai7200b_b200_heal.json`
+- **DAI-120B-v1-B200**: 96.7% terse (1,000 rows, 132L, single 180 GB B200) â€” `receipts/record_dai120b_b200_gate.json`
+- **DAI-700B-v1-B200**: 97.0% terse (~702B params, 808L, 100-row gate, single 180 GB B200 bounded-arena) â€” `receipts/record_dai700b_b200_gate100.json`
+- **DAI-3.1T-v1-B200**: 97.0% terse (~3.12T params, 3,356L, 100-row gate, single 180 GB B200 bounded-arena) â€” `receipts/record_dai3100b_b200_gate100.json`
+- **DAI-1.5T & DAI-7.2T (Custom Enterprise)**: Seam-trained & architecture-verified (1,692L / 7,724L) â€” `receipts/record_dai1500b_b200_heal.json`, `receipts/record_dai7200b_b200_heal.json`
