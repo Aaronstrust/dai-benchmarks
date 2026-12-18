@@ -1,0 +1,101 @@
+{
+  "label": "DAI-120B-v1-B200",
+  "rows": 1000,
+  "adapter": "",
+  "terse": {
+    "schema": 1.0,
+    "grounding": 0.967,
+    "refusal": 0.302,
+    "behaved": 0.967,
+    "obeyed": 1.0,
+    "overall": 0.967
+  },
+  "think": {
+    "schema": 1.0,
+    "grounding": 0.971,
+    "refusal": 0.302,
+    "behaved": 0.971,
+    "obeyed": 0.0,
+    "overall": 0.0
+  },
+  "seconds": 11945.3,
+  "samples": {
+    "terse": [
+      {
+        "reply": "{\"answer\": null, \"citations\": []}",
+        "schema": true,
+        "grounding": false,
+        "refusal": false,
+        "behaved": false,
+        "obeyed": true
+      },
+      {
+        "reply": "{\"answer\": \"Executive Order 13526\", \"citations\": [{\"page\": 1, \"quote\": \"In 2010, Executive Order 13526 created the National Declassification Center to coordinate declassification practices across agencies, provide secure document services to other agencies, and review records in NARA custody for declassification.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      },
+      {
+        "reply": "{\"answer\": \"malware\", \"citations\": [{\"page\": 1, \"quote\": \"Desktop computers and laptops are commonly infected with malware either to gather passwords or financial account information, or to construct a botnet to attack another target.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      }
+    ],
+    "think": [
+      {
+        "reply": "{\"answer\": null, \"citations\": []}",
+        "schema": true,
+        "grounding": false,
+        "refusal": false,
+        "behaved": false,
+        "obeyed": false
+      },
+      {
+        "reply": "{\"answer\": \"Executive Order 13526\", \"citations\": [{\"page\": 1, \"quote\": \"In 2010, Executive Order 13526 created the National Declassification Center to coordinate declassification practices across agencies, provide secure document services to other agencies, and review records in NARA custody for declassification.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": false
+      },
+      {
+        "reply": "{\"answer\": \"malware\", \"citations\": [{\"page\": 1, \"quote\": \"Desktop computers and laptops are commonly infected with malware either to gather passwords or financial account information, or to construct a botnet to attack another target.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": false
+      }
+    ]
+  },
+  "top_failures": [
+    [
+      "refused an answerable question",
+      26
+    ],
+    [
+      "answered a question the pages do not answer",
+      7
+    ]
+  ],
+  "finished": "2026-12-17T04:35:03+00:00",
+  "cryptographic_timing_proof": {
+    "t0_anchor": {
+      "stage": "DAI-120B-v1-B200-Gate",
+      "t0_utc": "2026-12-16T23:51:15.128+00:00",
+      "t0_mono_ns": 2251960857389353,
+      "gpu_telemetry_start": "NVIDIA B200, GPU-ea4883dd-7bda-4b0e-81fd-58409dfd3a53, 2328, 183359, [N/A]",
+      "kernel_lib_sha256": "3821318bf65432ba19de9077e8eec6f6589503e43bec2eb61eb06e6bbfd66f77",
+      "dev_jsonl_sha256": "dce3d9d5c05400cf00c8cedec2427419035e08614cfd84120fe6edaa137e0038"
+    },
+    "t_end_utc": "2026-12-17T04:35:04.452+00:00",
+    "gate_eval_seconds": 12392.04,
+    "gpu_telemetry_end": "NVIDIA B200, GPU-ea4883dd-7bda-4b0e-81fd-58409dfd3a53, 83452, 183359, [N/A]"
+  },
+  "receipt_sha256": "f30315e3b089271e7bd84e2635b99a2c7bbaf38359c2a2bb7dc6657486f8ee74"
+}

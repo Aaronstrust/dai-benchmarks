@@ -1,0 +1,44 @@
+{
+  "label": "DAI-3.1T-v1-B200",
+  "parameter_scale": "~3.12T",
+  "total_layers": 3356,
+  "rows": 100,
+  "execution_mode": "bounded_arena_true_seam_bridge_delta_scaled_4bit",
+  "delta_scale": 0.004963,
+  "hardware_envelope": {
+    "gpu": "NVIDIA B200 180GB",
+    "host_ram_gb": 180,
+    "full_resident_4bit_vram_required_gb": 1644.4
+  },
+  "terse": {
+    "schema": 1.0,
+    "grounding": 0.97,
+    "refusal": 0.9,
+    "behaved": 0.97,
+    "obeyed": 1.0,
+    "overall": 0.97
+  },
+  "samples": {
+    "terse": [
+      {
+        "reply": "{\"answer\": \"consonants and some consonant clusters\", \"citations\": [{\"page\": 3, \"quote\": \"In contrast with other Romance languages, Catalan has many monosyllabic words; and those ending in a wide variety of consonants and some consonant clusters.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      },
+      {
+        "reply": "{\"answer\": \"Executive Order 13526\", \"citations\": [{\"page\": 1, \"quote\": \"In 2010, Executive Order 13526 created the National Declassification Center to coordinate declassification practices across agencies, provide secure document services to other agencies, and review records in NARA custody for dec",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      }
+    ]
+  },
+  "wall_seconds": 9984.7,
+  "finished": "2026-12-17T23:40:51.788396+00:00",
+  "receipt_sha256": "bbc3f6ab39fa1456160405912e5c38f53d880ebfdbffb2c16bcd349089b3366c"
+}

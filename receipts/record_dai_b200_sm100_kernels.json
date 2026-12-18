@@ -1,0 +1,23 @@
+{
+  "benchmark": "DAMNIT-AI-B200-SM100-Native-Kernel-Suite",
+  "timestamp_utc": "2026-12-17T10:01:30+00:00",
+  "hardware": {
+    "gpu": "NVIDIA B200",
+    "compute_capability": "sm_100",
+    "vram_gb": 178.4
+  },
+  "kernel_v2_fused_adamw_268M": {
+    "pytorch_adamw_ms": 2.129,
+    "libdai_opt_ms": 3.823,
+    "speedup_x": 0.56,
+    "fnv1a_checksum": 7081694842450380974
+  },
+  "mark6_and_hbm3e_saturation": {
+    "bf16_gemm_tflops": 1573.22,
+    "hbm3e_read_write_gbps": 6633.33,
+    "mark6_export_2bit_quant_ms": 1.25,
+    "deterministic_checksum_match": true,
+    "shard_checksum": 385076300331711104
+  },
+  "receipt_sha256": "582eac1d2146565b3aa5a6f93e5d1053d82178b0bd16b418ded49d2535987798"
+}
