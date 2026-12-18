@@ -1,0 +1,104 @@
+{
+  "label": "DAI-32B-v1",
+  "rows": 1000,
+  "adapter": "/ckpt/qwen3/dai32b-sft-v1/adapter",
+  "harness": "dai-gate2",
+  "window": 8192,
+  "budgets": {
+    "terse": 512,
+    "think": 2048
+  },
+  "adapter_applied": {
+    "lora_tensors": 896,
+    "nonzero_lora_tensors": 896,
+    "active": true
+  },
+  "weights": {
+    "base": "/ckpt/stage/Qwen3-32B",
+    "base_config_sha256": "97e295b63283935788fac5e4f8860862a56d4089538cafc93f0431f2ebe483bb",
+    "base_hidden": 5120,
+    "adapter": "/ckpt/qwen3/dai32b-sft-v1/adapter",
+    "adapter_sha256": "6000400dc963704adf1845d63b9a355d938aeaaf43f10a167ef5b1a6cccde9ca",
+    "adapter_bytes": 2147605960,
+    "adapter_config_sha256": "de8325bacd082c2da49e19e6ec715d052cc92a5c8b3da7a62940ad2a8705cae5",
+    "adapter_rank": 64,
+    "adapter_targets": [
+      "gate_proj",
+      "v_proj",
+      "o_proj",
+      "up_proj",
+      "k_proj",
+      "down_proj",
+      "q_proj"
+    ],
+    "adapter_base_declared": "/ckpt/stage/Qwen3-32B"
+  },
+  "terse": {
+    "schema": 0.999,
+    "grounding": 0.91,
+    "refusal": 0.253,
+    "behaved": 0.91,
+    "obeyed": 1.0,
+    "cited": 0.657,
+    "overall": 0.91,
+    "scored": 1000,
+    "cut_prompts": 0,
+    "generated_tokens": 96864,
+    "generate_seconds": 5548.9,
+    "tokens_per_second": 17.46,
+    "top_failures": [
+      [
+        "answered a question the pages do not answer",
+        55
+      ],
+      [
+        "refused an answerable question",
+        26
+      ],
+      [
+        "quote not on page N",
+        8
+      ],
+      [
+        "not a JSON object with {answer, citations}",
+        1
+      ]
+    ]
+  },
+  "think": {
+    "schema": 0.999,
+    "grounding": 0.909,
+    "refusal": 0.257,
+    "behaved": 0.909,
+    "obeyed": 1.0,
+    "cited": 0.652,
+    "overall": 0.909,
+    "scored": 1000,
+    "cut_prompts": 0,
+    "generated_tokens": 96776,
+    "generate_seconds": 5533.1,
+    "tokens_per_second": 17.49,
+    "top_failures": [
+      [
+        "answered a question the pages do not answer",
+        51
+      ],
+      [
+        "refused an answerable question",
+        31
+      ],
+      [
+        "quote not on page N",
+        8
+      ],
+      [
+        "not a JSON object with {answer, citations}",
+        1
+      ]
+    ]
+  },
+  "seconds": 11121.3,
+  "ledger": "/ckpt/gate2/DAI-32B-v1.jsonl",
+  "ledger_sha256": "1f4f481dd3aed1b2bd40b7d3f5da226a48dd3a2ceca16224adef20f5d3e54b5c",
+  "finished": "2026-12-10T02:56:21+00:00"
+}

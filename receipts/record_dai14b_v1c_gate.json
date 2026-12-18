@@ -1,0 +1,91 @@
+{
+  "label": "DAI-14B-v1c",
+  "rows": 1500,
+  "adapter": "/ckpt/qwen3/dai14b-sft-v1c/adapter",
+  "terse": {
+    "schema": 1.0,
+    "grounding": 0.9113,
+    "refusal": 0.2673,
+    "behaved": 0.9113,
+    "obeyed": 1.0,
+    "overall": 0.9113
+  },
+  "think": {
+    "schema": 0.9993,
+    "grounding": 0.914,
+    "refusal": 0.2593,
+    "behaved": 0.914,
+    "obeyed": 1.0,
+    "overall": 0.914
+  },
+  "seconds": 2318.1,
+  "samples": {
+    "terse": [
+      {
+        "reply": "{\"answer\": \"final obstruent devoicing\", \"citations\": [{\"page\": 3, \"quote\": \"Also, Catalan has final obstruent devoicing, thus featuring many couplets like amic \\\"(male friend\\\") vs.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      },
+      {
+        "reply": "{\"answer\": \"13526\", \"citations\": [{\"page\": 1, \"quote\": \"In 2010, Executive Order 13526 created the National Declassification Center to coordinate declassification practices across agencies, provide secure document services to other agencies, and review records in NARA custody for declassification.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      },
+      {
+        "reply": "{\"answer\": \"malware\", \"citations\": [{\"page\": 1, \"quote\": \"Desktop computers and laptops are commonly infected with malware either to gather passwords or financial account information, or to construct a botnet to attack another target.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      }
+    ],
+    "think": [
+      {
+        "reply": "<think>\n\n</think>\n\n{\"answer\": \"final obstruent devoicing\", \"citations\": [{\"page\": 3, \"quote\": \"Also, Catalan has final obstruent devoicing, thus featuring many couplets like amic \\\"(male friend\\\") vs.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      },
+      {
+        "reply": "<think>\n\n</think>\n\n{\"answer\": \"13526\", \"citations\": [{\"page\": 1, \"quote\": \"In 2010, Executive Order 13526 created the National Declassification Center to coordinate declassification practices across agencies, provide secure document services to other agencies, and review records in NARA custody for declassification.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      },
+      {
+        "reply": "<think>\n\n</think>\n\n{\"answer\": \"malware\", \"citations\": [{\"page\": 1, \"quote\": \"Desktop computers and laptops are commonly infected with malware either to gather passwords or financial account information, or to construct a botnet to attack another target.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      }
+    ]
+  },
+  "top_failures": [
+    [
+      "answered a question the pages do not answer",
+      60
+    ],
+    [
+      "refused an answerable question",
+      55
+    ],
+    [
+      "quote not on page N",
+      18
+    ]
+  ],
+  "finished": "2026-11-28T11:52:23+00:00"
+}

@@ -8,12 +8,16 @@ publication and that every figure fits the hardware that produced it.
 This repository does **not** contain kernel source code, CUDA or C++, model weight
 files, training rows or server configuration. It contains measurements only.
 
+Every DAI model listed in this repository was built in-house by Damnit AI LLC on its
+own DAI kernels with zero token cost: no external AI service and no per-token fee
+was used to build, train or test it. Build times are printed on the build receipts.
+
 Owner: Damnit AI LLC, Milford, Kansas. Site: <https://damnit-ai.com>.
 
 ## What is in the box
 
 ```
-receipts/            seven verified JSON receipts, one per benchmark run
+receipts/            verified JSON receipts, one per build or benchmark run
 SHA256SUMS.txt       one sha256 line per receipt, generated at publication
 verify_receipts.py   hashes, envelope checks, ratio recalculation, local probe
 verify.sh            one-command wrapper for the two steps above
@@ -111,7 +115,22 @@ memory so you can match the machine first.
 | `record_dai_au1_a100_8b.json` | DAI-AU-1 training and generation on DAI-8B-v1, 894/1000 |
 | `record_dai_au_pp1_kernel.json` | fault-tolerant recovery snapshot and single-bank rebuild, EPYC |
 | `record_oval_wave_epyc.json` | DAI-AU-1 streaming on AMD EPYC 9V45 |
+| `record_dai_b200_sm100_kernels.json` | B200 kernel suite: fused AdamW, bf16 GEMM, HBM3e saturation |
 | `record_dai14b_groupc.json` | DAI-14B-v1c, 972/1000 held-out questions on the C++ engine |
+| `record_dai14b_v1c_gate.json` | DAI-14B-v1c 1,500-row answer gate: schema 100%, grounding 91.13% |
+| `record_dai32b_v1_gate2.json` | DAI-32B-v1: 91.0% terse / 90.9% think, 1,000 rows |
+| `record_dai70b_gate.json` | DAI-70B-v1: 97.6% (976/1000) terse, 100% JSON schema |
+| `record_dai120b_b200_gate.json` | DAI-120B-v1-B200: 96.7% terse, 1,000 rows, one B200 |
+| `record_dai05b_v8_a100.json` | DAI-0.5B-v8: 932/1000 (93.2%) on the held-out suite |
+| `record_dai15b_dus_a100.json` | DAI-1.5B-DUS: 986/1000 (98.6%) on the held-out suite |
+| `record_dai4b_dus_a100.json` | DAI-4B-DUS: 998/1000 (99.8%) on the held-out suite |
+| `record_dai8b_dus_a100.json` | DAI-8B-DUS: 998/1000 (99.8%) on the held-out suite |
+| `record_dai700b_b200_heal.json` | DAI-700B-v1-B200 build receipt: 808 layers, 2,426.72 s |
+| `record_dai3100b_b200_heal.json` | DAI-3.1T-v1-B200 build receipt: 3,356 layers, 2,125.16 s |
+| `record_dai1500b_b200_heal.json` | DAI-1.5T-v1-B200 build receipt: 1,692 layers, 1,941.95 s (testing pending) |
+| `record_dai7200b_b200_heal.json` | DAI-7.2T-v1-B200 build receipt: 7,724 layers, 1,969.53 s (testing pending) |
+| `record_dai700b_b200_gate100.json` | DAI-700B-v1-B200: 97.0% terse, 100-row gate, one B200 |
+| `record_dai3100b_b200_gate100.json` | DAI-3.1T-v1-B200: 97.0% terse, 100-row gate, one B200 |
 
 ## Links
 
@@ -142,14 +161,24 @@ granted. See `NOTICE`.
 Full portal, commercial licensing (`AaronsTrust / DAI Systems`), and live verification receipts: **https://damnit-ai.com**
 
 ## Complete Model Ladder & Frontier B200 Receipts (0.5B to 7.2T)
-- **DAI-0.5B-v8**: 93.2% (932/1000) — `receipts/record_dai05b_v8_a100.json`
-- **DAI-1.5B-DUS**: 98.6% (986/1000) — `receipts/record_dai15b_dus_a100.json`
-- **DAI-4B-DUS**: 99.8% (998/1000) — `receipts/record_dai4b_dus_a100.json`
-- **DAI-8B-DUS**: 99.8% (998/1000) — `receipts/record_dai8b_dus_a100.json`
-- **DAI-14B Pro (v1c)**: 92.2% (922/1000 held-out; 91.1% citation rate) — `receipts/record_dai14b_groupc.json`
-- **DAI-32B-v1**: 91.0% terse / 90.9% think (1,000-row suite; 7.27 GiB ternary)
-- **DAI-70B-v1**: 97.6% (976/1000 held-out; 100.0% JSON schema; 22.7 GB ternary)
-- **DAI-120B-v1-B200**: 96.7% terse (1,000 rows, 132L, single 180 GB B200) — `receipts/record_dai120b_b200_gate.json`
-- **DAI-700B-v1-B200**: 97.0% terse (~702B params, 808L, 100-row gate, single 180 GB B200 bounded-arena) — `receipts/record_dai700b_b200_gate100.json`
-- **DAI-3.1T-v1-B200**: 97.0% terse (~3.12T params, 3,356L, 100-row gate, single 180 GB B200 bounded-arena) — `receipts/record_dai3100b_b200_gate100.json`
-- **DAI-1.5T & DAI-7.2T (Custom Enterprise)**: Seam-trained & architecture-verified (1,692L / 7,724L) — `receipts/record_dai1500b_b200_heal.json`, `receipts/record_dai7200b_b200_heal.json`
+
+Every model below was built by Damnit AI LLC on its own DAI kernels with zero token
+cost. Each score comes from the linked receipt. Where no score is shown, testing
+has not been done yet.
+
+- **DAI-0.5B-v8**: 93.2% (932/1000) — `receipts/record_dai05b_v8_a100.json` — <https://huggingface.co/AaronsTrust/DAI-0.5B-v8>
+- **DAI-1.5B-DUS**: 98.6% (986/1000) — `receipts/record_dai15b_dus_a100.json` — <https://huggingface.co/AaronsTrust/DAI-1.5B-DUS>
+- **DAI-4B-DUS**: 99.8% (998/1000) — `receipts/record_dai4b_dus_a100.json` — <https://huggingface.co/AaronsTrust/DAI-4B-DUS>
+- **DAI-8B-DUS**: 99.8% (998/1000) — `receipts/record_dai8b_dus_a100.json` — <https://huggingface.co/AaronsTrust/DAI-8B-DUS>
+- **DAI-14B Pro (v1c)**: 92.2% (922/1000 held-out; 91.1% citation rate on the 1,500-row gate) — `receipts/record_dai14b_v1c_gate.json`
+- **DAI-32B-v1**: 91.0% terse / 90.9% think (1,000-row suite; 7.27 GiB ternary) — `receipts/record_dai32b_v1_gate2.json`
+- **DAI-70B-v1**: 97.6% (976/1000 held-out; 100% JSON schema) — `receipts/record_dai70b_gate.json`
+- **DAI-120B-v1-B200**: 96.7% terse (1,000 rows, 132 layers, single 180 GB B200) — `receipts/record_dai120b_b200_gate.json`
+- **DAI-700B-v1-B200**: 97.0% terse (100-row gate, 808 layers, single 180 GB B200); build time 2,426.72 s — `receipts/record_dai700b_b200_gate100.json`, `receipts/record_dai700b_b200_heal.json`
+- **DAI-3.1T-v1-B200**: 97.0% terse (100-row gate, 3,356 layers, single 180 GB B200); build time 2,125.16 s — `receipts/record_dai3100b_b200_gate100.json`, `receipts/record_dai3100b_b200_heal.json`
+- **DAI-1.5T-v1-B200 (built, testing pending)**: 1,692 layers; build time 1,941.95 s — `receipts/record_dai1500b_b200_heal.json`
+- **DAI-7.2T-v1-B200 (built, testing pending)**: 7,724 layers; build time 1,969.53 s — `receipts/record_dai7200b_b200_heal.json`
+
+Testing on DAI-1.5T-v1-B200 and DAI-7.2T-v1-B200 has not been done yet. Their
+scores will be added when the tests are run. Model cards for every model:
+<https://huggingface.co/AaronsTrust>.

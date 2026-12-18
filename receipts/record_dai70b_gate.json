@@ -1,0 +1,87 @@
+{
+  "label": "DAI-70B-v1",
+  "rows": 1000,
+  "adapter": "",
+  "terse": {
+    "schema": 1.0,
+    "grounding": 0.976,
+    "refusal": 0.291,
+    "behaved": 0.976,
+    "obeyed": 1.0,
+    "overall": 0.976
+  },
+  "think": {
+    "schema": 1.0,
+    "grounding": 0.976,
+    "refusal": 0.29,
+    "behaved": 0.976,
+    "obeyed": 0.0,
+    "overall": 0.0
+  },
+  "seconds": 18056.2,
+  "samples": {
+    "terse": [
+      {
+        "reply": "{\"answer\": \"consonants\", \"citations\": [{\"page\": 3, \"quote\": \"In contrast with other Romance languages, Catalan has many monosyllabic words; and those ending in a wide variety of consonants and some consonant clusters.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      },
+      {
+        "reply": "{\"answer\": \"Executive Order 13526\", \"citations\": [{\"page\": 1, \"quote\": \"In 2010, Executive Order 13526 created the National Declassification Center to coordinate declassification practices across agencies, provide secure document services to other agencies, and review records in NARA custody for declassification.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      },
+      {
+        "reply": "{\"answer\": \"malware\", \"citations\": [{\"page\": 1, \"quote\": \"Desktop computers and laptops are commonly infected with malware either to gather passwords or financial account information, or to construct a botnet to attack another target.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": true
+      }
+    ],
+    "think": [
+      {
+        "reply": "{\"answer\": \"consonants\", \"citations\": [{\"page\": 3, \"quote\": \"In contrast with other Romance languages, Catalan has many monosyllabic words; and those ending in a wide variety of consonants and some consonant clusters.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": false
+      },
+      {
+        "reply": "{\"answer\": \"Executive Order 13526\", \"citations\": [{\"page\": 1, \"quote\": \"In 2010, Executive Order 13526 created the National Declassification Center to coordinate declassification practices across agencies, provide secure document services to other agencies, and review records in NARA custody for declassification.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": false
+      },
+      {
+        "reply": "{\"answer\": \"malware\", \"citations\": [{\"page\": 1, \"quote\": \"Desktop computers and laptops are commonly infected with malware either to gather passwords or financial account information, or to construct a botnet to attack another target.\"}]}",
+        "schema": true,
+        "grounding": true,
+        "refusal": false,
+        "behaved": true,
+        "obeyed": false
+      }
+    ]
+  },
+  "top_failures": [
+    [
+      "answered a question the pages do not answer",
+      18
+    ],
+    [
+      "refused an answerable question",
+      6
+    ]
+  ],
+  "finished": "2026-12-15T09:00:59+00:00"
+}

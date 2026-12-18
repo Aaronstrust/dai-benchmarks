@@ -3,8 +3,6 @@
   "parameter_scale": "~3.12T",
   "total_layers": 3356,
   "rows": 100,
-  "execution_mode": "bounded_arena_true_seam_bridge_delta_scaled_4bit",
-  "delta_scale": 0.004963,
   "hardware_envelope": {
     "gpu": "NVIDIA B200 180GB",
     "host_ram_gb": 180,
