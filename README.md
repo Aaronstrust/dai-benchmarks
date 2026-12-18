@@ -203,3 +203,35 @@ The harness scores each reply with mechanical checks only. A reply must be a
 JSON object with `answer` and `citations`. Each citation quote must appear on
 the page it names. A question the pages do not answer must be refused. The
 reply must obey the answer format. No judge model and no human score is used.
+
+## Commercial pricing (flat licence, zero per-token fees)
+
+All DAI models are built in-house on DAI kernels with zero token cost. Every paid
+plan is a flat licence fee. There is no per-token charge. Prices are in US dollars.
+
+| Tier | Model | Monthly | Yearly |
+| --- | --- | --- | --- |
+| Edge & Workstation (self-serve) | DAI-0.5B-v8 | Free evaluation trial ($0) | — |
+| Edge & Workstation (self-serve) | DAI-1.5B-DUS | $19 | — |
+| Edge & Workstation (self-serve) | DAI-4B-DUS | $39 | — |
+| Edge & Workstation (self-serve) | DAI-8B-DUS | $79 | — |
+| Mid-Market Compliance & Server | DAI-14B Pro (Citation & Refusal Grounded) | $249 | $2,490 |
+| Mid-Market Compliance & Server | DAI-32B Enterprise | $699 | $6,990 |
+| Heavy & Frontier B200 | DAI-70B-v1 | $1,999 | $21,990 |
+| Heavy & Frontier B200 | DAI-120B-v1-B200 | $3,999 | $43,990 |
+| Heavy & Frontier B200 | DAI-700B-v1-B200 | $9,999 | $109,990 |
+| Heavy & Frontier B200 | DAI-1.5T-v1-B200 | Testing Pending · Enterprise Invoicing | — |
+| Heavy & Frontier B200 (Flagship) | DAI-3.1T-v1-B200 | $24,999 | $274,999 |
+| Heavy & Frontier B200 | DAI-7.2T-v1-B200 | Testing Pending · Enterprise Invoicing | — |
+
+DAI-3.1T-v1-B200 yearly billing gives 1 month free. It includes flat unlimited local
+inference and zero per-token fees.
+
+DAI-1.5T-v1-B200 and DAI-7.2T-v1-B200 are built, but testing has not been done yet.
+Checkout stays closed for both models until their gate receipts pass 90%.
+
+Other plans (unchanged):
+
+- Damnit C++ Execution Engine lease: $19/mo individual, $59/mo commercial.
+- DAI Shield & Optimize: $39.99/yr (1 PC), $79.99/yr (family up to 5 PCs).
+- Subscribe and checkout: <https://damnit-ai.com/subscribe.html>
