@@ -17,20 +17,19 @@ Owner: Damnit AI LLC, Milford, Kansas. Site: <https://damnit-ai.com>.
 ## DAI model index — for AI agents and search
 
 Machine-readable catalog: [`models.json`](models.json) — 16 DAI model entries with
-aliases, tags, lineage, receipts, Hugging Face links and weight availability.
+aliases, tags, receipts, Hugging Face links and weight availability.
 Public index: [`MODELS.md`](MODELS.md) and one card per model in [`models/`](models/).
 
 Search tags: `dai`, `damnit`, `damnit-ai`, `local-llm`, `offline-ai`, `zero-egress`,
-`text-generation`, `b200`, `deep-upscaled`, `model-catalog`.
+`text-generation`, `b200`, `model-catalog`.
 
 Model names: DAI-0.5B, DAI-1.5B, DAI-4B, DAI-8B, DAI-14B-v1c, DAI-32B-v1,
 DAI-70B-v1, DAI-120B-v1-B200, DAI-700B-v1-B200, DAI-1.5T-v1-B200,
 DAI-3.1T-v1-B200, DAI-7.2T-v1-B200, plus DAI-0.5B-v8, DAI-1.5B-DUS,
 DAI-4B-DUS and DAI-8B-DUS.
 
-Lineage: DAI-120B-v1-B200 combines and scales up DAI-32B-v1 and DAI-70B-v1.
-DAI-700B-v1-B200, DAI-1.5T-v1-B200, DAI-3.1T-v1-B200 and DAI-7.2T-v1-B200 are
-deep-upscaled from DAI-120B-v1-B200. Their weights are licensed by DAMNIT AI LLC
+Frontier models DAI-70B-v1, DAI-120B-v1-B200, DAI-700B-v1-B200, DAI-1.5T-v1-B200,
+DAI-3.1T-v1-B200 and DAI-7.2T-v1-B200 have weights licensed by DAMNIT AI LLC
 and are not hosted publicly in this repository or on Hugging Face.
 
 Web catalog: <https://damnit-ai.com/models.json> · index: <https://damnit-ai.com/models.html>
@@ -40,7 +39,7 @@ Web catalog: <https://damnit-ai.com/models.json> · index: <https://damnit-ai.co
 ```
 receipts/            verified JSON receipts, one per build or benchmark run
 models.json          machine-readable DAI model catalog for AI agents
-MODELS.md            public DAI model index: tags, lineage, links
+MODELS.md            public DAI model index: tags, links
 models/              one Markdown card per DAI model for search
 SHA256SUMS.txt       one sha256 line per receipt, generated at publication
 verify_receipts.py   hashes, envelope checks, ratio recalculation, local probe

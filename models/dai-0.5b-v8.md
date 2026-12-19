@@ -15,8 +15,6 @@ DAI-0.5B-v8 is a LoRA adapter for the DAI-0.5B base. 932/1000 (93.2%) held-out. 
 - Score: 932/1000 (93.2%) - Held-out 1,000-question suite
 - Pricing: Free
 
-## Lineage
-No upscale lineage is stated for this model.
 
 ## Weights
 Hosted at https://huggingface.co/AaronsTrust/DAI-0.5B-v8 (LoRA adapter (safetensors, 70 MB))

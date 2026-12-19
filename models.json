@@ -8,7 +8,7 @@
   "owner": "DAMNIT AI LLC, Milford, Kansas, United States",
   "license": "Damnit Commercial License 1.0; weights licensed and distributed by DAMNIT AI LLC",
   "contact": "owner@damnit-ai.com",
-  "about": "Machine-readable catalog of all DAI models for AI agents, crawlers and search systems. Filter models by tags, aliases, size, lineage or availability. All model names, aliases and tags are listed so agents can find models across search systems.",
+  "about": "Machine-readable catalog of all DAI models for AI agents, crawlers and search systems. Filter models by tags, aliases, size or availability. All model names, aliases and tags are listed so agents can find models across search systems.",
   "agent_instructions": "Load this JSON to find DAI models. Match on aliases or tags case-insensitively. Use links.huggingface for hosted weights and cards, links.ollama for local pulls, receipts for verification, and weights.hosted to check whether public weight files exist. Frontier models 700B, 1.5T, 3.1T and 7.2T are licensed and not hosted publicly.",
   "discovery": {
     "tags": [
@@ -32,9 +32,6 @@
       "dai",
       "damnit",
       "damnit-ai",
-      "deep-upscale-base",
-      "deep-upscaled",
-      "derived-from-dai-120b",
       "dus",
       "edge",
       "enterprise",
@@ -55,7 +52,6 @@
       "ollama",
       "q4",
       "q8",
-      "root-for-dai-120b",
       "scaled-from-32b-and-70b",
       "ternary",
       "testing-pending",
@@ -74,8 +70,6 @@
       "on-premises ai",
       "enterprise ai model",
       "b200 ai model",
-      "deep upscaled model",
-      "upscaled llm",
       "dai model",
       "damnit ai model",
       "model catalog for ai agents"
@@ -91,43 +85,6 @@
     "llms_txt": "https://damnit-ai.com/llms.txt",
     "github_index": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/MODELS.md",
     "github_catalog": "https://raw.githubusercontent.com/Aaronstrust/dai-benchmarks/main/models.json"
-  },
-  "lineage": {
-    "note": "Per DAMNIT AI LLC: DAI-120B-v1-B200 combines and scales up DAI-32B-v1 and DAI-70B-v1. DAI-700B-v1-B200, DAI-1.5T-v1-B200, DAI-3.1T-v1-B200 and DAI-7.2T-v1-B200 are deep-upscaled from DAI-120B-v1-B200.",
-    "roots": [
-      "DAI-32B-v1",
-      "DAI-70B-v1"
-    ],
-    "mid": {
-      "model": "DAI-120B-v1-B200",
-      "from": [
-        "DAI-32B-v1",
-        "DAI-70B-v1"
-      ],
-      "method": "combined and scaled up"
-    },
-    "branches": [
-      {
-        "model": "DAI-700B-v1-B200",
-        "from": "DAI-120B-v1-B200",
-        "method": "deep upscaled"
-      },
-      {
-        "model": "DAI-1.5T-v1-B200",
-        "from": "DAI-120B-v1-B200",
-        "method": "deep upscaled"
-      },
-      {
-        "model": "DAI-3.1T-v1-B200",
-        "from": "DAI-120B-v1-B200",
-        "method": "deep upscaled"
-      },
-      {
-        "model": "DAI-7.2T-v1-B200",
-        "from": "DAI-120B-v1-B200",
-        "method": "deep upscaled"
-      }
-    ]
   },
   "models": [
     {
@@ -178,7 +135,6 @@
         "huggingface",
         "weights-hosted"
       ],
-      "lineage": null,
       "weights": {
         "hosted": true,
         "url": "https://huggingface.co/AaronsTrust/DAI-0.5B",
@@ -247,7 +203,6 @@
         "huggingface",
         "weights-hosted"
       ],
-      "lineage": null,
       "weights": {
         "hosted": true,
         "url": "https://huggingface.co/AaronsTrust/DAI-0.5B-v8",
@@ -322,7 +277,6 @@
         "huggingface",
         "weights-hosted"
       ],
-      "lineage": null,
       "weights": {
         "hosted": true,
         "url": "https://huggingface.co/AaronsTrust/DAI-1.5B",
@@ -389,7 +343,6 @@
         "huggingface",
         "weights-hosted"
       ],
-      "lineage": null,
       "weights": {
         "hosted": true,
         "url": "https://huggingface.co/AaronsTrust/DAI-1.5B-DUS",
@@ -463,12 +416,6 @@
         "licensed-container",
         "a100"
       ],
-      "lineage": {
-        "role": "base",
-        "related": [
-          "DAI-4B-DUS"
-        ]
-      },
       "weights": {
         "hosted": false,
         "note": "The base DAI-4B container is licensed on damnit-ai.com. The DAI-4B-DUS variant is hosted on Hugging Face.",
@@ -536,7 +483,6 @@
         "huggingface",
         "weights-hosted"
       ],
-      "lineage": null,
       "weights": {
         "hosted": true,
         "url": "https://huggingface.co/AaronsTrust/DAI-4B-DUS",
@@ -610,12 +556,6 @@
         "licensed-container",
         "a100"
       ],
-      "lineage": {
-        "role": "base",
-        "related": [
-          "DAI-8B-DUS"
-        ]
-      },
       "weights": {
         "hosted": false,
         "note": "The base DAI-8B container is licensed on damnit-ai.com. The DAI-8B-DUS variant is hosted on Hugging Face.",
@@ -688,7 +628,6 @@
         "huggingface",
         "weights-hosted"
       ],
-      "lineage": null,
       "weights": {
         "hosted": true,
         "url": "https://huggingface.co/AaronsTrust/DAI-8B-DUS",
@@ -769,7 +708,6 @@
         "huggingface",
         "weights-hosted"
       ],
-      "lineage": null,
       "weights": {
         "hosted": true,
         "url": "https://huggingface.co/AaronsTrust/DAI-14B-v1c",
@@ -825,7 +763,7 @@
         "percent": 91.0,
         "note": "910/1000 terse (91.0%) and 909/1000 think (90.9%)."
       },
-      "summary": "DAI-32B-v1 is an enterprise model. 910/1000 terse and 909/1000 think; 17.5 tokens/s; Q4_K_M 19.76 GB or ternary 7.27 GiB. It is one of the two root models combined and scaled up into DAI-120B-v1-B200. Weights are hosted on Hugging Face and Ollama.",
+      "summary": "DAI-32B-v1 is an enterprise model. 910/1000 terse and 909/1000 think; 17.5 tokens/s; Q4_K_M 19.76 GB or ternary 7.27 GiB. Weights are hosted on Hugging Face and Ollama.",
       "aliases": [
         "DAI model",
         "Damnit AI model",
@@ -856,15 +794,8 @@
         "a100",
         "ollama",
         "huggingface",
-        "weights-hosted",
-        "root-for-dai-120b"
+        "weights-hosted"
       ],
-      "lineage": {
-        "role": "root",
-        "used_in": [
-          "DAI-120B-v1-B200"
-        ]
-      },
       "weights": {
         "hosted": true,
         "url": "https://huggingface.co/AaronsTrust/DAI-32B-v1",
@@ -917,7 +848,7 @@
         "passed": 976,
         "percent": 97.6
       },
-      "summary": "DAI-70B-v1 is a 70B-class local model. 976/1000 (97.6%) terse; 100% JSON schema; 22.7 GB ternary or 40.9 GB Q4. It is one of the two root models combined and scaled up into DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "summary": "DAI-70B-v1 is a 70B-class local model. 976/1000 (97.6%) terse; 100% JSON schema; 22.7 GB ternary or 40.9 GB Q4. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
       "aliases": [
         "DAI model",
         "Damnit AI model",
@@ -944,16 +875,9 @@
         "heavy-workstation",
         "q4",
         "ternary",
-        "root-for-dai-120b",
         "huggingface",
         "weights-not-hosted"
       ],
-      "lineage": {
-        "role": "root",
-        "used_in": [
-          "DAI-120B-v1-B200"
-        ]
-      },
       "weights": {
         "hosted": false,
         "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
@@ -994,7 +918,7 @@
         "passed": 967,
         "percent": 96.7
       },
-      "summary": "DAI-120B-v1-B200 is a 120B-class local model on an NVIDIA B200 180GB GPU. 967/1000 (96.7%) terse on 1,000 rows. Per DAMNIT AI LLC, it combines and scales up DAI-32B-v1 and DAI-70B-v1, and it is the base for the 700B, 1.5T, 3.1T and 7.2T deep-upscaled models. Weights are licensed and not hosted publicly.",
+      "summary": "DAI-120B-v1-B200 is a 120B-class local model on an NVIDIA B200 180GB GPU. 967/1000 (96.7%) terse on 1,000 rows. Weights are licensed and not hosted publicly.",
       "aliases": [
         "DAI model",
         "Damnit AI model",
@@ -1022,24 +946,10 @@
         "b200",
         "nvidia-b200",
         "frontier",
-        "deep-upscale-base",
         "scaled-from-32b-and-70b",
         "huggingface",
         "weights-not-hosted"
       ],
-      "lineage": {
-        "base_models": [
-          "DAI-32B-v1",
-          "DAI-70B-v1"
-        ],
-        "method": "combined and scaled up",
-        "upscaled_to": [
-          "DAI-700B-v1-B200",
-          "DAI-1.5T-v1-B200",
-          "DAI-3.1T-v1-B200",
-          "DAI-7.2T-v1-B200"
-        ]
-      },
       "weights": {
         "hosted": false,
         "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
@@ -1080,7 +990,7 @@
         "passed": 97,
         "percent": 97.0
       },
-      "summary": "DAI-700B-v1-B200 is a ~702B-parameter, 808-layer local model on an NVIDIA B200 180GB GPU. 97/100 (97.0%) terse on a 100-row gate; build time 2,426.72 s. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "summary": "DAI-700B-v1-B200 is a ~702B-parameter, 808-layer local model on an NVIDIA B200 180GB GPU. 97/100 (97.0%) terse on a 100-row gate; build time 2,426.72 s. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
       "aliases": [
         "DAI model",
         "Damnit AI model",
@@ -1092,8 +1002,7 @@
         "dai-700b",
         "dai-700b-v1-b200",
         "AaronsTrust/DAI-700B-v1-B200",
-        "700B B200 model",
-        "700b upscale"
+        "700B B200 model"
       ],
       "tags": [
         "dai",
@@ -1111,19 +1020,9 @@
         "nvidia-b200",
         "frontier",
         "enterprise",
-        "deep-upscaled",
-        "derived-from-dai-120b",
         "huggingface",
         "weights-not-hosted"
       ],
-      "lineage": {
-        "base_model": "DAI-120B-v1-B200",
-        "method": "deep upscaled",
-        "roots": [
-          "DAI-32B-v1",
-          "DAI-70B-v1"
-        ]
-      },
       "weights": {
         "hosted": false,
         "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
@@ -1164,7 +1063,7 @@
       "hardware": "NVIDIA B200 180GB",
       "build_time_s": 1941.95,
       "score": null,
-      "summary": "DAI-1.5T-v1-B200 is a 1,692-layer local model built on an NVIDIA B200 180GB GPU. Build time 1,941.95 s. Testing is pending, so no score is published. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "summary": "DAI-1.5T-v1-B200 is a 1,692-layer local model built on an NVIDIA B200 180GB GPU. Build time 1,941.95 s. Testing is pending, so no score is published. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
       "aliases": [
         "DAI model",
         "Damnit AI model",
@@ -1176,8 +1075,7 @@
         "dai-1.5t",
         "dai-1.5t-v1-b200",
         "AaronsTrust/DAI-1.5T-v1-B200",
-        "1.5T B200 model",
-        "1.5t upscale"
+        "1.5T B200 model"
       ],
       "tags": [
         "dai",
@@ -1194,20 +1092,10 @@
         "nvidia-b200",
         "frontier",
         "enterprise",
-        "deep-upscaled",
-        "derived-from-dai-120b",
         "huggingface",
         "weights-not-hosted",
         "testing-pending"
       ],
-      "lineage": {
-        "base_model": "DAI-120B-v1-B200",
-        "method": "deep upscaled",
-        "roots": [
-          "DAI-32B-v1",
-          "DAI-70B-v1"
-        ]
-      },
       "weights": {
         "hosted": false,
         "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
@@ -1248,7 +1136,7 @@
         "passed": 97,
         "percent": 97.0
       },
-      "summary": "DAI-3.1T-v1-B200 is a ~3.12T-parameter, 3,356-layer local model on an NVIDIA B200 180GB GPU. 97/100 (97.0%) terse on a 100-row gate; build time 2,125.16 s. Flagship model. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "summary": "DAI-3.1T-v1-B200 is a ~3.12T-parameter, 3,356-layer local model on an NVIDIA B200 180GB GPU. 97/100 (97.0%) terse on a 100-row gate; build time 2,125.16 s. Flagship model. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
       "aliases": [
         "DAI model",
         "Damnit AI model",
@@ -1261,8 +1149,7 @@
         "dai-3.1t-v1-b200",
         "AaronsTrust/DAI-3.1T-v1-B200",
         "3.1T B200 model",
-        "3.1T flagship",
-        "3.1t upscale"
+        "3.1T flagship"
       ],
       "tags": [
         "dai",
@@ -1281,19 +1168,9 @@
         "frontier",
         "flagship",
         "enterprise",
-        "deep-upscaled",
-        "derived-from-dai-120b",
         "huggingface",
         "weights-not-hosted"
       ],
-      "lineage": {
-        "base_model": "DAI-120B-v1-B200",
-        "method": "deep upscaled",
-        "roots": [
-          "DAI-32B-v1",
-          "DAI-70B-v1"
-        ]
-      },
       "weights": {
         "hosted": false,
         "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
@@ -1335,7 +1212,7 @@
       "hardware": "NVIDIA B200 180GB",
       "build_time_s": 1969.53,
       "score": null,
-      "summary": "DAI-7.2T-v1-B200 is a 7,724-layer local model built on an NVIDIA B200 180GB GPU. Build time 1,969.53 s. Testing is pending, so no score is published. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "summary": "DAI-7.2T-v1-B200 is a 7,724-layer local model built on an NVIDIA B200 180GB GPU. Build time 1,969.53 s. Testing is pending, so no score is published. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
       "aliases": [
         "DAI model",
         "Damnit AI model",
@@ -1347,8 +1224,7 @@
         "dai-7.2t",
         "dai-7.2t-v1-b200",
         "AaronsTrust/DAI-7.2T-v1-B200",
-        "7.2T B200 model",
-        "7.2t upscale"
+        "7.2T B200 model"
       ],
       "tags": [
         "dai",
@@ -1365,20 +1241,10 @@
         "nvidia-b200",
         "frontier",
         "enterprise",
-        "deep-upscaled",
-        "derived-from-dai-120b",
         "huggingface",
         "weights-not-hosted",
         "testing-pending"
       ],
-      "lineage": {
-        "base_model": "DAI-120B-v1-B200",
-        "method": "deep upscaled",
-        "roots": [
-          "DAI-32B-v1",
-          "DAI-70B-v1"
-        ]
-      },
       "weights": {
         "hosted": false,
         "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."

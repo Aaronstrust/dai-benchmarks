@@ -15,8 +15,6 @@ DAI-4B is an edge and laptop model. Q4 2.11 GiB or ternary 0.94 GiB; 840/1000 he
 - Score: 840/1000 (84.0%) - Held-out 1,000-question suite
 - Pricing: $39/mo
 
-## Lineage
-Related variant hosted on Hugging Face: DAI-4B-DUS.
 
 ## Weights
 The base DAI-4B container is licensed on damnit-ai.com. The DAI-4B-DUS variant is hosted on Hugging Face.

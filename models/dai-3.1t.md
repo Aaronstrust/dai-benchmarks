@@ -3,11 +3,11 @@
 **Short name:** DAI-3.1T  
 **Family:** DAI  
 **Status:** verified  
-**Aliases:** DAI model, Damnit AI model, local DAI model, DAI-3.1T-v1-B200, DAI-3.1T, DAI 3.1T, DAI3.1T, dai-3.1t, dai-3.1t-v1-b200, AaronsTrust/DAI-3.1T-v1-B200, 3.1T B200 model, 3.1T flagship, 3.1t upscale
+**Aliases:** DAI model, Damnit AI model, local DAI model, DAI-3.1T-v1-B200, DAI-3.1T, DAI 3.1T, DAI3.1T, dai-3.1t, dai-3.1t-v1-b200, AaronsTrust/DAI-3.1T-v1-B200, 3.1T B200 model, 3.1T flagship
 
-**Tags:** `dai`, `damnit`, `damnit-ai`, `local-llm`, `offline-llm`, `offline-ai`, `zero-egress`, `text-generation`, `model-catalog`, `3.1t`, `3120b`, `b200`, `nvidia-b200`, `frontier`, `flagship`, `enterprise`, `deep-upscaled`, `derived-from-dai-120b`, `huggingface`, `weights-not-hosted`
+**Tags:** `dai`, `damnit`, `damnit-ai`, `local-llm`, `offline-llm`, `offline-ai`, `zero-egress`, `text-generation`, `model-catalog`, `3.1t`, `3120b`, `b200`, `nvidia-b200`, `frontier`, `flagship`, `enterprise`, `huggingface`, `weights-not-hosted`
 
-DAI-3.1T-v1-B200 is a ~3.12T-parameter, 3,356-layer local model on an NVIDIA B200 180GB GPU. 97/100 (97.0%) terse on a 100-row gate; build time 2,125.16 s. Flagship model. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.
+DAI-3.1T-v1-B200 is a ~3.12T-parameter, 3,356-layer local model on an NVIDIA B200 180GB GPU. 97/100 (97.0%) terse on a 100-row gate; build time 2,125.16 s. Flagship model. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.
 
 ## Facts
 - Parameters: ~3.12T
@@ -17,10 +17,6 @@ DAI-3.1T-v1-B200 is a ~3.12T-parameter, 3,356-layer local model on an NVIDIA B20
 - Score: 97/100 (97.0%) - Answer gate, terse
 - Pricing: $24,999/mo or $274,999/yr (Flagship enterprise licence; 1 month free on annual billing.)
 
-## Lineage
-Deep-upscaled from DAI-120B-v1-B200; lineage roots: DAI-32B-v1, DAI-70B-v1.
-
-Per DAMNIT AI LLC: DAI-120B-v1-B200 combines and scales up DAI-32B-v1 and DAI-70B-v1. DAI-700B-v1-B200, DAI-1.5T-v1-B200, DAI-3.1T-v1-B200 and DAI-7.2T-v1-B200 are deep-upscaled from DAI-120B-v1-B200.
 
 ## Weights
 Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly.

@@ -15,8 +15,6 @@ DAI-0.5B is a free 0.5B-class local model for offline edge deployment. 398 MB Q4
 - Score: 240/1000 (24.0%) - Held-out 1,000-question suite
 - Pricing: Free
 
-## Lineage
-No upscale lineage is stated for this model.
 
 ## Weights
 Hosted at https://huggingface.co/AaronsTrust/DAI-0.5B (GGUF Q4_K_M (398 MB), GGUF Q8_0 (531 MB))

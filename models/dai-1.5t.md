@@ -3,11 +3,11 @@
 **Short name:** DAI-1.5T  
 **Family:** DAI  
 **Status:** testing_pending  
-**Aliases:** DAI model, Damnit AI model, local DAI model, DAI-1.5T-v1-B200, DAI-1.5T, DAI 1.5T, DAI1.5T, dai-1.5t, dai-1.5t-v1-b200, AaronsTrust/DAI-1.5T-v1-B200, 1.5T B200 model, 1.5t upscale
+**Aliases:** DAI model, Damnit AI model, local DAI model, DAI-1.5T-v1-B200, DAI-1.5T, DAI 1.5T, DAI1.5T, dai-1.5t, dai-1.5t-v1-b200, AaronsTrust/DAI-1.5T-v1-B200, 1.5T B200 model
 
-**Tags:** `dai`, `damnit`, `damnit-ai`, `local-llm`, `offline-llm`, `offline-ai`, `zero-egress`, `text-generation`, `model-catalog`, `1.5t`, `b200`, `nvidia-b200`, `frontier`, `enterprise`, `deep-upscaled`, `derived-from-dai-120b`, `huggingface`, `weights-not-hosted`, `testing-pending`
+**Tags:** `dai`, `damnit`, `damnit-ai`, `local-llm`, `offline-llm`, `offline-ai`, `zero-egress`, `text-generation`, `model-catalog`, `1.5t`, `b200`, `nvidia-b200`, `frontier`, `enterprise`, `huggingface`, `weights-not-hosted`, `testing-pending`
 
-DAI-1.5T-v1-B200 is a 1,692-layer local model built on an NVIDIA B200 180GB GPU. Build time 1,941.95 s. Testing is pending, so no score is published. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.
+DAI-1.5T-v1-B200 is a 1,692-layer local model built on an NVIDIA B200 180GB GPU. Build time 1,941.95 s. Testing is pending, so no score is published. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.
 
 ## Facts
 - Parameters: 1.5T class
@@ -17,10 +17,6 @@ DAI-1.5T-v1-B200 is a 1,692-layer local model built on an NVIDIA B200 180GB GPU.
 - Score: Testing pending (no score yet)
 - Pricing: Testing Pending - Enterprise Invoicing; checkout closed until the gate receipt passes 90%.
 
-## Lineage
-Deep-upscaled from DAI-120B-v1-B200; lineage roots: DAI-32B-v1, DAI-70B-v1.
-
-Per DAMNIT AI LLC: DAI-120B-v1-B200 combines and scales up DAI-32B-v1 and DAI-70B-v1. DAI-700B-v1-B200, DAI-1.5T-v1-B200, DAI-3.1T-v1-B200 and DAI-7.2T-v1-B200 are deep-upscaled from DAI-120B-v1-B200.
 
 ## Weights
 Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly.

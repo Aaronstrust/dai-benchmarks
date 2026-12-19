@@ -15,8 +15,6 @@ DAI-1.5B is a small local model for edge and laptop use. 986 MB Q4; 648/1000 hel
 - Score: 648/1000 (64.8%) - Held-out 1,000-question suite
 - Pricing: $19/mo
 
-## Lineage
-No upscale lineage is stated for this model.
 
 ## Weights
 Hosted at https://huggingface.co/AaronsTrust/DAI-1.5B (GGUF Q4_K_M (986 MB), GGUF Q8_0 (1.65 GB))

@@ -15,8 +15,6 @@ DAI-8B-DUS is a merged-weights variant of DAI-8B. 998/1000 (99.8%) held-out. Mer
 - Score: 998/1000 (99.8%) - Held-out 1,000-question suite
 - Pricing: $79/mo
 
-## Lineage
-No upscale lineage is stated for this model.
 
 ## Weights
 Hosted at https://huggingface.co/AaronsTrust/DAI-8B-DUS (safetensors shards (merged weights, 24.10 GB))

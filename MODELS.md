@@ -11,13 +11,10 @@ The verifier receipts remain in [`receipts/`](receipts/) and are checked by [`ve
 
 ## Search tags
 
-`0.5b`, `1.5b`, `1.5t`, `120b`, `14b`, `3.1t`, `3120b`, `32b`, `4b`, `7.2t`, `700b`, `702b`, `70b`, `8b`, `a100`, `b200`, `citation`, `dai`, `damnit`, `damnit-ai`, `deep-upscale-base`, `deep-upscaled`, `derived-from-dai-120b`, `dus`, `edge`, `enterprise`, `flagship`, `free`, `frontier`, `heavy-workstation`, `huggingface`, `legal`, `licensed-container`, `local-llm`, `lora-adapter`, `merged-weights`, `model-catalog`, `nvidia-b200`, `offline-ai`, `offline-llm`, `ollama`, `q4`, `q8`, `root-for-dai-120b`, `scaled-from-32b-and-70b`, `ternary`, `testing-pending`, `text-generation`, `v8`, `weights-hosted`, `weights-not-hosted`, `workstation`, `zero-egress`
+`0.5b`, `1.5b`, `1.5t`, `120b`, `14b`, `3.1t`, `3120b`, `32b`, `4b`, `7.2t`, `700b`, `702b`, `70b`, `8b`, `a100`, `b200`, `citation`, `dai`, `damnit`, `damnit-ai`, `dus`, `edge`, `enterprise`, `flagship`, `free`, `frontier`, `heavy-workstation`, `huggingface`, `legal`, `licensed-container`, `local-llm`, `lora-adapter`, `merged-weights`, `model-catalog`, `nvidia-b200`, `offline-ai`, `offline-llm`, `ollama`, `q4`, `q8`, `ternary`, `testing-pending`, `text-generation`, `v8`, `weights-hosted`, `weights-not-hosted`, `workstation`, `zero-egress`
 
-Semantic tags: local ai model, offline ai model, zero egress llm, local llm, on-premises ai, enterprise ai model, b200 ai model, deep upscaled model, upscaled llm, dai model, damnit ai model, model catalog for ai agents.
+Semantic tags: local ai model, offline ai model, zero egress llm, local llm, on-premises ai, enterprise ai model, b200 ai model, dai model, damnit ai model, model catalog for ai agents.
 
-## Lineage
-
-Per DAMNIT AI LLC: DAI-120B-v1-B200 combines and scales up DAI-32B-v1 and DAI-70B-v1. DAI-700B-v1-B200, DAI-1.5T-v1-B200, DAI-3.1T-v1-B200 and DAI-7.2T-v1-B200 are deep-upscaled from DAI-120B-v1-B200.
 
 ## Weights
 
@@ -41,13 +38,13 @@ and are not hosted publicly in this repository.
 | [DAI-8B](models/dai-8b.md) | 8B class | - | verified | licensed, not hosted | - | - | 8b, workstation, q4, ternary, licensed-container, a100 |
 | [DAI-8B-DUS](models/dai-8b-dus.md) | 8B class merged DUS | - | verified | hosted | [card](https://huggingface.co/AaronsTrust/DAI-8B-DUS) | - | 8b, dus, merged-weights, a100, huggingface, weights-hosted |
 | [DAI-14B-v1c](models/dai-14b.md) | 14B class | - | verified | hosted | [card](https://huggingface.co/AaronsTrust/DAI-14B-v1c) | [pull](https://ollama.com/aaronunruh/dai-14b) | q4, q8, a100, ollama, huggingface, weights-hosted |
-| [DAI-32B-v1](models/dai-32b.md) | 32B class | - | verified | hosted | [card](https://huggingface.co/AaronsTrust/DAI-32B-v1) | [pull](https://ollama.com/aaronunruh/dai-32b) | ternary, a100, ollama, huggingface, weights-hosted, root-for-dai-120b |
-| [DAI-70B-v1](models/dai-70b.md) | 70B class | - | verified | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-70B-v1) | - | heavy-workstation, q4, ternary, root-for-dai-120b, huggingface, weights-not-hosted |
-| [DAI-120B-v1-B200](models/dai-120b.md) | 120B class | - | verified | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-120B-v1-B200) | - | nvidia-b200, frontier, deep-upscale-base, scaled-from-32b-and-70b, huggingface, weights-not-hosted |
-| [DAI-700B-v1-B200](models/dai-700b.md) | ~702B | 808 | verified | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-700B-v1-B200) | - | frontier, enterprise, deep-upscaled, derived-from-dai-120b, huggingface, weights-not-hosted |
-| [DAI-1.5T-v1-B200](models/dai-1.5t.md) | 1.5T class | 1692 | testing_pending | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-1.5T-v1-B200) | - | enterprise, deep-upscaled, derived-from-dai-120b, huggingface, weights-not-hosted, testing-pending |
-| [DAI-3.1T-v1-B200](models/dai-3.1t.md) | ~3.12T | 3356 | verified | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-3.1T-v1-B200) | - | flagship, enterprise, deep-upscaled, derived-from-dai-120b, huggingface, weights-not-hosted |
-| [DAI-7.2T-v1-B200](models/dai-7.2t.md) | 7.2T class | 7724 | testing_pending | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-7.2T-v1-B200) | - | enterprise, deep-upscaled, derived-from-dai-120b, huggingface, weights-not-hosted, testing-pending |
+| [DAI-32B-v1](models/dai-32b.md) | 32B class | - | verified | hosted | [card](https://huggingface.co/AaronsTrust/DAI-32B-v1) | [pull](https://ollama.com/aaronunruh/dai-32b) | ternary, a100, ollama, huggingface, weights-hosted |
+| [DAI-70B-v1](models/dai-70b.md) | 70B class | - | verified | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-70B-v1) | - | heavy-workstation, q4, ternary, huggingface, weights-not-hosted |
+| [DAI-120B-v1-B200](models/dai-120b.md) | 120B class | - | verified | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-120B-v1-B200) | - | nvidia-b200, frontier, huggingface, weights-not-hosted |
+| [DAI-700B-v1-B200](models/dai-700b.md) | ~702B | 808 | verified | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-700B-v1-B200) | - | frontier, enterprise, huggingface, weights-not-hosted |
+| [DAI-1.5T-v1-B200](models/dai-1.5t.md) | 1.5T class | 1692 | testing_pending | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-1.5T-v1-B200) | - | enterprise, huggingface, weights-not-hosted, testing-pending |
+| [DAI-3.1T-v1-B200](models/dai-3.1t.md) | ~3.12T | 3356 | verified | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-3.1T-v1-B200) | - | flagship, enterprise, huggingface, weights-not-hosted |
+| [DAI-7.2T-v1-B200](models/dai-7.2t.md) | 7.2T class | 7724 | testing_pending | licensed, not hosted | [card](https://huggingface.co/AaronsTrust/DAI-7.2T-v1-B200) | - | enterprise, huggingface, weights-not-hosted, testing-pending |
 
 ## Verify receipts
 

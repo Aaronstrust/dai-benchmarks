@@ -15,8 +15,6 @@ DAI-4B-DUS is a merged-weights variant of DAI-4B. 998/1000 (99.8%) held-out. Mer
 - Score: 998/1000 (99.8%) - Held-out 1,000-question suite
 - Pricing: $39/mo
 
-## Lineage
-No upscale lineage is stated for this model.
 
 ## Weights
 Hosted at https://huggingface.co/AaronsTrust/DAI-4B-DUS (safetensors shards (merged weights, 12.08 GB))

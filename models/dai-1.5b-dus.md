@@ -15,8 +15,6 @@ DAI-1.5B-DUS is a merged-weights variant of DAI-1.5B. 986/1000 (98.6%) held-out.
 - Score: 986/1000 (98.6%) - Held-out 1,000-question suite
 - Pricing: $19/mo
 
-## Lineage
-No upscale lineage is stated for this model.
 
 ## Weights
 Hosted at https://huggingface.co/AaronsTrust/DAI-1.5B-DUS (safetensors (merged weights, 5.05 GB))

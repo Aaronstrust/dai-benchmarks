@@ -15,8 +15,6 @@ DAI-14B-v1c (DAI-14B Pro) is a legal and enterprise model. 922/1000 held-out; ci
 - Score: 922/1000 (92.2%) - Held-out 1,000-question suite
 - Pricing: $249/mo or $2,490/yr
 
-## Lineage
-No upscale lineage is stated for this model.
 
 ## Weights
 Hosted at https://huggingface.co/AaronsTrust/DAI-14B-v1c (GGUF Q4_K_M (9.00 GB), GGUF Q8_0 (15.70 GB))

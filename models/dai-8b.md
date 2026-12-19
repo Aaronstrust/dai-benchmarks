@@ -15,8 +15,6 @@ DAI-8B is a workstation model. Q4 4.30 GiB or ternary 1.91 GiB; 894/1000 held-ou
 - Score: 894/1000 (89.4%) - Held-out 1,000-question suite
 - Pricing: $79/mo
 
-## Lineage
-Related variant hosted on Hugging Face: DAI-8B-DUS.
 
 ## Weights
 The base DAI-8B container is licensed on damnit-ai.com. The DAI-8B-DUS variant is hosted on Hugging Face.
