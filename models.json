@@ -1,0 +1,1406 @@
+{
+  "format": "damnit.model-catalog",
+  "schema_version": 1,
+  "generated_at": "2026-12-19T03:21:13Z",
+  "canonical_url": "https://damnit-ai.com/models.json",
+  "mirror_url": "https://raw.githubusercontent.com/Aaronstrust/dai-benchmarks/main/models.json",
+  "site": "https://damnit-ai.com",
+  "owner": "DAMNIT AI LLC, Milford, Kansas, United States",
+  "license": "Damnit Commercial License 1.0; weights licensed and distributed by DAMNIT AI LLC",
+  "contact": "owner@damnit-ai.com",
+  "about": "Machine-readable catalog of all DAI models for AI agents, crawlers and search systems. Filter models by tags, aliases, size, lineage or availability. All model names, aliases and tags are listed so agents can find models across search systems.",
+  "agent_instructions": "Load this JSON to find DAI models. Match on aliases or tags case-insensitively. Use links.huggingface for hosted weights and cards, links.ollama for local pulls, receipts for verification, and weights.hosted to check whether public weight files exist. Frontier models 700B, 1.5T, 3.1T and 7.2T are licensed and not hosted publicly.",
+  "discovery": {
+    "tags": [
+      "0.5b",
+      "1.5b",
+      "1.5t",
+      "120b",
+      "14b",
+      "3.1t",
+      "3120b",
+      "32b",
+      "4b",
+      "7.2t",
+      "700b",
+      "702b",
+      "70b",
+      "8b",
+      "a100",
+      "b200",
+      "citation",
+      "dai",
+      "damnit",
+      "damnit-ai",
+      "deep-upscale-base",
+      "deep-upscaled",
+      "derived-from-dai-120b",
+      "dus",
+      "edge",
+      "enterprise",
+      "flagship",
+      "free",
+      "frontier",
+      "heavy-workstation",
+      "huggingface",
+      "legal",
+      "licensed-container",
+      "local-llm",
+      "lora-adapter",
+      "merged-weights",
+      "model-catalog",
+      "nvidia-b200",
+      "offline-ai",
+      "offline-llm",
+      "ollama",
+      "q4",
+      "q8",
+      "root-for-dai-120b",
+      "scaled-from-32b-and-70b",
+      "ternary",
+      "testing-pending",
+      "text-generation",
+      "v8",
+      "weights-hosted",
+      "weights-not-hosted",
+      "workstation",
+      "zero-egress"
+    ],
+    "semantic_tags": [
+      "local ai model",
+      "offline ai model",
+      "zero egress llm",
+      "local llm",
+      "on-premises ai",
+      "enterprise ai model",
+      "b200 ai model",
+      "deep upscaled model",
+      "upscaled llm",
+      "dai model",
+      "damnit ai model",
+      "model catalog for ai agents"
+    ],
+    "aliases": [
+      "DAI models",
+      "DAI model line",
+      "Damnit AI models",
+      "Damnit AI model catalog",
+      "DAI-0.5B to DAI-7.2T"
+    ],
+    "linked_data": "https://damnit-ai.com/models.html",
+    "llms_txt": "https://damnit-ai.com/llms.txt",
+    "github_index": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/MODELS.md",
+    "github_catalog": "https://raw.githubusercontent.com/Aaronstrust/dai-benchmarks/main/models.json"
+  },
+  "lineage": {
+    "note": "Per DAMNIT AI LLC: DAI-120B-v1-B200 combines and scales up DAI-32B-v1 and DAI-70B-v1. DAI-700B-v1-B200, DAI-1.5T-v1-B200, DAI-3.1T-v1-B200 and DAI-7.2T-v1-B200 are deep-upscaled from DAI-120B-v1-B200.",
+    "roots": [
+      "DAI-32B-v1",
+      "DAI-70B-v1"
+    ],
+    "mid": {
+      "model": "DAI-120B-v1-B200",
+      "from": [
+        "DAI-32B-v1",
+        "DAI-70B-v1"
+      ],
+      "method": "combined and scaled up"
+    },
+    "branches": [
+      {
+        "model": "DAI-700B-v1-B200",
+        "from": "DAI-120B-v1-B200",
+        "method": "deep upscaled"
+      },
+      {
+        "model": "DAI-1.5T-v1-B200",
+        "from": "DAI-120B-v1-B200",
+        "method": "deep upscaled"
+      },
+      {
+        "model": "DAI-3.1T-v1-B200",
+        "from": "DAI-120B-v1-B200",
+        "method": "deep upscaled"
+      },
+      {
+        "model": "DAI-7.2T-v1-B200",
+        "from": "DAI-120B-v1-B200",
+        "method": "deep upscaled"
+      }
+    ]
+  },
+  "models": [
+    {
+      "id": "dai-0.5b",
+      "name": "DAI-0.5B",
+      "short_name": "DAI-0.5B",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "0.5B class",
+      "layers": null,
+      "hardware": "CPU / edge",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 240,
+        "percent": 24.0
+      },
+      "summary": "DAI-0.5B is a free 0.5B-class local model for offline edge deployment. 398 MB Q4; 240/1000 held-out. Weights are hosted on Hugging Face and Ollama.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-0.5B",
+        "DAI 0.5B",
+        "DAI0.5B",
+        "dai-0.5b",
+        "0.5B local model",
+        "AaronsTrust/DAI-0.5B"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "0.5b",
+        "edge",
+        "free",
+        "q4",
+        "q8",
+        "ollama",
+        "huggingface",
+        "weights-hosted"
+      ],
+      "lineage": null,
+      "weights": {
+        "hosted": true,
+        "url": "https://huggingface.co/AaronsTrust/DAI-0.5B",
+        "formats": [
+          "GGUF Q4_K_M (398 MB)",
+          "GGUF Q8_0 (531 MB)"
+        ],
+        "note": "Weights are hosted on Hugging Face and Ollama."
+      },
+      "pricing": {
+        "monthly_usd": 0,
+        "note": "Free local model."
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-0.5b",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-0.5B",
+        "ollama": "https://ollama.com/aaronunruh/dai-0.5b",
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-0.5b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": []
+    },
+    {
+      "id": "dai-0.5b-v8",
+      "name": "DAI-0.5B-v8",
+      "short_name": "DAI-0.5B-v8",
+      "family": "DAI",
+      "version": "v8",
+      "status": "verified",
+      "params": "LoRA adapter for DAI-0.5B",
+      "layers": null,
+      "hardware": "NVIDIA A100 80GB PCIe",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 932,
+        "percent": 93.2
+      },
+      "summary": "DAI-0.5B-v8 is a LoRA adapter for the DAI-0.5B base. 932/1000 (93.2%) held-out. Adapter weights are hosted on Hugging Face.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI 0.5B v8",
+        "DAI-0.5B v8",
+        "DAI-0.5B-v8",
+        "dai-0.5b-v8",
+        "0.5B v8 adapter",
+        "AaronsTrust/DAI-0.5B-v8"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "0.5b",
+        "v8",
+        "lora-adapter",
+        "a100",
+        "huggingface",
+        "weights-hosted"
+      ],
+      "lineage": null,
+      "weights": {
+        "hosted": true,
+        "url": "https://huggingface.co/AaronsTrust/DAI-0.5B-v8",
+        "formats": [
+          "LoRA adapter (safetensors, 70 MB)"
+        ],
+        "note": "Adapter weights are hosted on Hugging Face."
+      },
+      "pricing": {
+        "monthly_usd": 0,
+        "note": "Free evaluation trial."
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-0.5b-v8",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-0.5B-v8",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-0.5b-v8.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "A100 held-out receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai05b_v8_a100.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai05b_v8_a100.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-1.5b",
+      "name": "DAI-1.5B",
+      "short_name": "DAI-1.5B",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "1.5B class",
+      "layers": null,
+      "hardware": "CPU / edge",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 648,
+        "percent": 64.8
+      },
+      "summary": "DAI-1.5B is a small local model for edge and laptop use. 986 MB Q4; 648/1000 held-out. Weights are hosted on Hugging Face and Ollama.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-1.5B",
+        "DAI 1.5B",
+        "DAI1.5B",
+        "dai-1.5b",
+        "1.5B local model",
+        "AaronsTrust/DAI-1.5B"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "1.5b",
+        "edge",
+        "q4",
+        "q8",
+        "ollama",
+        "huggingface",
+        "weights-hosted"
+      ],
+      "lineage": null,
+      "weights": {
+        "hosted": true,
+        "url": "https://huggingface.co/AaronsTrust/DAI-1.5B",
+        "formats": [
+          "GGUF Q4_K_M (986 MB)",
+          "GGUF Q8_0 (1.65 GB)"
+        ],
+        "note": "Weights are hosted on Hugging Face and Ollama."
+      },
+      "pricing": {
+        "monthly_usd": 19
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-1.5b",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-1.5B",
+        "ollama": "https://ollama.com/aaronunruh/dai-1.5b",
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-1.5b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": []
+    },
+    {
+      "id": "dai-1.5b-dus",
+      "name": "DAI-1.5B-DUS",
+      "short_name": "DAI-1.5B-DUS",
+      "family": "DAI",
+      "version": "DUS",
+      "status": "verified",
+      "params": "1.5B class merged DUS",
+      "layers": null,
+      "hardware": "NVIDIA A100 80GB PCIe",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 986,
+        "percent": 98.6
+      },
+      "summary": "DAI-1.5B-DUS is a merged-weights variant of DAI-1.5B. 986/1000 (98.6%) held-out. Merged safetensors weights are hosted on Hugging Face.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-1.5B-DUS",
+        "DAI 1.5B DUS",
+        "DAI1.5B-DUS",
+        "dai-1.5b-dus",
+        "AaronsTrust/DAI-1.5B-DUS"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "1.5b",
+        "dus",
+        "merged-weights",
+        "a100",
+        "huggingface",
+        "weights-hosted"
+      ],
+      "lineage": null,
+      "weights": {
+        "hosted": true,
+        "url": "https://huggingface.co/AaronsTrust/DAI-1.5B-DUS",
+        "formats": [
+          "safetensors (merged weights, 5.05 GB)"
+        ],
+        "note": "Merged weights are hosted on Hugging Face."
+      },
+      "pricing": {
+        "monthly_usd": 19
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-1.5b-dus",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-1.5B-DUS",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-1.5b-dus.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "A100 held-out receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai15b_dus_a100.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai15b_dus_a100.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-4b",
+      "name": "DAI-4B",
+      "short_name": "DAI-4B",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "4B class",
+      "layers": null,
+      "hardware": "CPU / laptop",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 840,
+        "percent": 84.0
+      },
+      "summary": "DAI-4B is an edge and laptop model. Q4 2.11 GiB or ternary 0.94 GiB; 840/1000 held-out; boot 0.79 s. The base container is licensed on damnit-ai.com; DAI-4B-DUS is hosted on Hugging Face.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-4B",
+        "DAI-4B-v1",
+        "DAI 4B",
+        "DAI4B",
+        "dai-4b",
+        "dai-4b-v1",
+        "4B local model"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "4b",
+        "edge",
+        "q4",
+        "ternary",
+        "licensed-container",
+        "a100"
+      ],
+      "lineage": {
+        "role": "base",
+        "related": [
+          "DAI-4B-DUS"
+        ]
+      },
+      "weights": {
+        "hosted": false,
+        "note": "The base DAI-4B container is licensed on damnit-ai.com. The DAI-4B-DUS variant is hosted on Hugging Face.",
+        "related_url": "https://huggingface.co/AaronsTrust/DAI-4B-DUS"
+      },
+      "pricing": {
+        "monthly_usd": 39
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-4b",
+        "huggingface": null,
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-4b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "Model receipt",
+          "site": "https://damnit-ai.com/models/DAI-4B-v1/receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-4b-dus",
+      "name": "DAI-4B-DUS",
+      "short_name": "DAI-4B-DUS",
+      "family": "DAI",
+      "version": "DUS",
+      "status": "verified",
+      "params": "4B class merged DUS",
+      "layers": null,
+      "hardware": "NVIDIA A100 80GB PCIe",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 998,
+        "percent": 99.8
+      },
+      "summary": "DAI-4B-DUS is a merged-weights variant of DAI-4B. 998/1000 (99.8%) held-out. Merged safetensors weights are hosted on Hugging Face.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-4B-DUS",
+        "DAI 4B DUS",
+        "DAI4B-DUS",
+        "dai-4b-dus",
+        "AaronsTrust/DAI-4B-DUS"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "4b",
+        "dus",
+        "merged-weights",
+        "a100",
+        "huggingface",
+        "weights-hosted"
+      ],
+      "lineage": null,
+      "weights": {
+        "hosted": true,
+        "url": "https://huggingface.co/AaronsTrust/DAI-4B-DUS",
+        "formats": [
+          "safetensors shards (merged weights, 12.08 GB)"
+        ],
+        "note": "Merged weights are hosted on Hugging Face."
+      },
+      "pricing": {
+        "monthly_usd": 39
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-4b-dus",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-4B-DUS",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-4b-dus.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "A100 held-out receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai4b_dus_a100.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai4b_dus_a100.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-8b",
+      "name": "DAI-8B",
+      "short_name": "DAI-8B",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "8B class",
+      "layers": null,
+      "hardware": "Workstation / NVIDIA A100 80GB",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 894,
+        "percent": 89.4
+      },
+      "summary": "DAI-8B is a workstation model. Q4 4.30 GiB or ternary 1.91 GiB; 894/1000 held-out; 27.03 tokens/s generation on one A100 80GB. The base container is licensed on damnit-ai.com; DAI-8B-DUS is hosted on Hugging Face.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-8B",
+        "DAI-8B-v1",
+        "DAI 8B",
+        "DAI8B",
+        "dai-8b",
+        "dai-8b-v1",
+        "8B local model"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "8b",
+        "workstation",
+        "q4",
+        "ternary",
+        "licensed-container",
+        "a100"
+      ],
+      "lineage": {
+        "role": "base",
+        "related": [
+          "DAI-8B-DUS"
+        ]
+      },
+      "weights": {
+        "hosted": false,
+        "note": "The base DAI-8B container is licensed on damnit-ai.com. The DAI-8B-DUS variant is hosted on Hugging Face.",
+        "related_url": "https://huggingface.co/AaronsTrust/DAI-8B-DUS"
+      },
+      "pricing": {
+        "monthly_usd": 79
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-8b",
+        "huggingface": null,
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-8b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "Model receipt",
+          "site": "https://damnit-ai.com/models/DAI-8B-v1/receipt.json"
+        },
+        {
+          "label": "A100 held-out receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai_au1_a100_8b.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai_au1_a100_8b.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-8b-dus",
+      "name": "DAI-8B-DUS",
+      "short_name": "DAI-8B-DUS",
+      "family": "DAI",
+      "version": "DUS",
+      "status": "verified",
+      "params": "8B class merged DUS",
+      "layers": null,
+      "hardware": "NVIDIA A100 80GB PCIe",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 998,
+        "percent": 99.8
+      },
+      "summary": "DAI-8B-DUS is a merged-weights variant of DAI-8B. 998/1000 (99.8%) held-out. Merged safetensors weights are hosted on Hugging Face.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-8B-DUS",
+        "DAI 8B DUS",
+        "DAI8B-DUS",
+        "dai-8b-dus",
+        "AaronsTrust/DAI-8B-DUS"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "8b",
+        "dus",
+        "merged-weights",
+        "a100",
+        "huggingface",
+        "weights-hosted"
+      ],
+      "lineage": null,
+      "weights": {
+        "hosted": true,
+        "url": "https://huggingface.co/AaronsTrust/DAI-8B-DUS",
+        "formats": [
+          "safetensors shards (merged weights, 24.10 GB)"
+        ],
+        "note": "Merged weights are hosted on Hugging Face."
+      },
+      "pricing": {
+        "monthly_usd": 79
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-8b-dus",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-8B-DUS",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-8b-dus.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "A100 held-out receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai8b_dus_a100.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai8b_dus_a100.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-14b",
+      "name": "DAI-14B-v1c",
+      "short_name": "DAI-14B",
+      "family": "DAI",
+      "version": "v1c",
+      "status": "verified",
+      "params": "14B class",
+      "layers": null,
+      "hardware": "NVIDIA A100 80GB PCIe",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 922,
+        "percent": 92.2
+      },
+      "summary": "DAI-14B-v1c (DAI-14B Pro) is a legal and enterprise model. 922/1000 held-out; cites its source on 91.1% of 1,500 gate rows; Q4 9.0 GB; 8.03 tokens/s and 1,086 ms TTFT in the Group C run. Weights are hosted on Hugging Face and Ollama.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-14B-v1c",
+        "DAI-14B",
+        "DAI-14B Pro",
+        "DAI 14B",
+        "DAI14B",
+        "DAI14B Pro",
+        "dai-14b",
+        "dai-14b-v1c",
+        "14B pro model",
+        "AaronsTrust/DAI-14B-v1c"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "14b",
+        "legal",
+        "enterprise",
+        "citation",
+        "q4",
+        "q8",
+        "a100",
+        "ollama",
+        "huggingface",
+        "weights-hosted"
+      ],
+      "lineage": null,
+      "weights": {
+        "hosted": true,
+        "url": "https://huggingface.co/AaronsTrust/DAI-14B-v1c",
+        "formats": [
+          "GGUF Q4_K_M (9.00 GB)",
+          "GGUF Q8_0 (15.70 GB)"
+        ],
+        "note": "Weights are hosted on Hugging Face and Ollama."
+      },
+      "pricing": {
+        "monthly_usd": 249,
+        "annual_usd": 2490
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-14b",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-14B-v1c",
+        "ollama": "https://ollama.com/aaronunruh/dai-14b",
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-14b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "1,500-row answer gate",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai14b_v1c_gate.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai14b_v1c_gate.json"
+        },
+        {
+          "label": "Group C quality run",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai14b_groupc.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai14b_groupc.json"
+        },
+        {
+          "label": "Model receipt",
+          "site": "https://damnit-ai.com/models/DAI-14B-v1c/receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-32b",
+      "name": "DAI-32B-v1",
+      "short_name": "DAI-32B",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "32B class",
+      "layers": null,
+      "hardware": "NVIDIA A100 80GB PCIe",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 910,
+        "percent": 91.0,
+        "note": "910/1000 terse (91.0%) and 909/1000 think (90.9%)."
+      },
+      "summary": "DAI-32B-v1 is an enterprise model. 910/1000 terse and 909/1000 think; 17.5 tokens/s; Q4_K_M 19.76 GB or ternary 7.27 GiB. It is one of the two root models combined and scaled up into DAI-120B-v1-B200. Weights are hosted on Hugging Face and Ollama.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-32B-v1",
+        "DAI-32B",
+        "DAI 32B",
+        "DAI32B",
+        "dai-32b",
+        "dai-32b-v1",
+        "AaronsTrust/DAI-32B-v1"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "32b",
+        "enterprise",
+        "citation",
+        "q4",
+        "ternary",
+        "a100",
+        "ollama",
+        "huggingface",
+        "weights-hosted",
+        "root-for-dai-120b"
+      ],
+      "lineage": {
+        "role": "root",
+        "used_in": [
+          "DAI-120B-v1-B200"
+        ]
+      },
+      "weights": {
+        "hosted": true,
+        "url": "https://huggingface.co/AaronsTrust/DAI-32B-v1",
+        "formats": [
+          "GGUF Q4_K_M (19.76 GB)"
+        ],
+        "note": "Weights are hosted on Hugging Face and Ollama."
+      },
+      "pricing": {
+        "monthly_usd": 699,
+        "annual_usd": 6990
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-32b",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-32B-v1",
+        "ollama": "https://ollama.com/aaronunruh/dai-32b",
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-32b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "1,000-row answer gate",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai32b_v1_gate2.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai32b_v1_gate2.json"
+        },
+        {
+          "label": "Model receipt",
+          "site": "https://damnit-ai.com/models/DAI-32B-v1/receipt.json"
+        },
+        {
+          "label": "GGUF receipt",
+          "site": "https://damnit-ai.com/models/DAI-32B-v1/gguf-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-70b",
+      "name": "DAI-70B-v1",
+      "short_name": "DAI-70B",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "70B class",
+      "layers": null,
+      "hardware": "Heavy workstation / server",
+      "build_time_s": null,
+      "score": {
+        "suite": "Held-out 1,000-question suite",
+        "rows": 1000,
+        "passed": 976,
+        "percent": 97.6
+      },
+      "summary": "DAI-70B-v1 is a 70B-class local model. 976/1000 (97.6%) terse; 100% JSON schema; 22.7 GB ternary or 40.9 GB Q4. It is one of the two root models combined and scaled up into DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-70B-v1",
+        "DAI-70B",
+        "DAI 70B",
+        "DAI70B",
+        "dai-70b",
+        "dai-70b-v1",
+        "AaronsTrust/DAI-70B-v1"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "70b",
+        "heavy-workstation",
+        "q4",
+        "ternary",
+        "root-for-dai-120b",
+        "huggingface",
+        "weights-not-hosted"
+      ],
+      "lineage": {
+        "role": "root",
+        "used_in": [
+          "DAI-120B-v1-B200"
+        ]
+      },
+      "weights": {
+        "hosted": false,
+        "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
+      },
+      "pricing": {
+        "monthly_usd": 1999,
+        "annual_usd": 21990
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-70b",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-70B-v1",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-70b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "1,000-row answer gate",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai70b_gate.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai70b_gate.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-120b",
+      "name": "DAI-120B-v1-B200",
+      "short_name": "DAI-120B",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "120B class",
+      "layers": null,
+      "hardware": "NVIDIA B200 180GB",
+      "build_time_s": null,
+      "score": {
+        "suite": "Answer gate, terse",
+        "rows": 1000,
+        "passed": 967,
+        "percent": 96.7
+      },
+      "summary": "DAI-120B-v1-B200 is a 120B-class local model on an NVIDIA B200 180GB GPU. 967/1000 (96.7%) terse on 1,000 rows. Per DAMNIT AI LLC, it combines and scales up DAI-32B-v1 and DAI-70B-v1, and it is the base for the 700B, 1.5T, 3.1T and 7.2T deep-upscaled models. Weights are licensed and not hosted publicly.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-120B-v1-B200",
+        "DAI-120B",
+        "DAI 120B",
+        "DAI120B",
+        "dai-120b",
+        "dai-120b-v1-b200",
+        "AaronsTrust/DAI-120B-v1-B200",
+        "120B B200 model"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "120b",
+        "b200",
+        "nvidia-b200",
+        "frontier",
+        "deep-upscale-base",
+        "scaled-from-32b-and-70b",
+        "huggingface",
+        "weights-not-hosted"
+      ],
+      "lineage": {
+        "base_models": [
+          "DAI-32B-v1",
+          "DAI-70B-v1"
+        ],
+        "method": "combined and scaled up",
+        "upscaled_to": [
+          "DAI-700B-v1-B200",
+          "DAI-1.5T-v1-B200",
+          "DAI-3.1T-v1-B200",
+          "DAI-7.2T-v1-B200"
+        ]
+      },
+      "weights": {
+        "hosted": false,
+        "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
+      },
+      "pricing": {
+        "monthly_usd": 3999,
+        "annual_usd": 43990
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-120b",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-120B-v1-B200",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-120b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "1,000-row answer gate",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai120b_b200_gate.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai120b_b200_gate.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-700b",
+      "name": "DAI-700B-v1-B200",
+      "short_name": "DAI-700B",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "~702B",
+      "layers": 808,
+      "hardware": "NVIDIA B200 180GB",
+      "build_time_s": 2426.72,
+      "score": {
+        "suite": "Answer gate, terse",
+        "rows": 100,
+        "passed": 97,
+        "percent": 97.0
+      },
+      "summary": "DAI-700B-v1-B200 is a ~702B-parameter, 808-layer local model on an NVIDIA B200 180GB GPU. 97/100 (97.0%) terse on a 100-row gate; build time 2,426.72 s. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-700B-v1-B200",
+        "DAI-700B",
+        "DAI 700B",
+        "DAI700B",
+        "dai-700b",
+        "dai-700b-v1-b200",
+        "AaronsTrust/DAI-700B-v1-B200",
+        "700B B200 model",
+        "700b upscale"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "700b",
+        "702b",
+        "b200",
+        "nvidia-b200",
+        "frontier",
+        "enterprise",
+        "deep-upscaled",
+        "derived-from-dai-120b",
+        "huggingface",
+        "weights-not-hosted"
+      ],
+      "lineage": {
+        "base_model": "DAI-120B-v1-B200",
+        "method": "deep upscaled",
+        "roots": [
+          "DAI-32B-v1",
+          "DAI-70B-v1"
+        ]
+      },
+      "weights": {
+        "hosted": false,
+        "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
+      },
+      "pricing": {
+        "monthly_usd": 9999,
+        "annual_usd": 109990
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-700b",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-700B-v1-B200",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-700b.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "100-row answer gate",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai700b_b200_gate100.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai700b_b200_gate100.json"
+        },
+        {
+          "label": "Build receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai700b_b200_heal.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai700b_b200_heal.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-1.5t",
+      "name": "DAI-1.5T-v1-B200",
+      "short_name": "DAI-1.5T",
+      "family": "DAI",
+      "version": "v1",
+      "status": "testing_pending",
+      "params": "1.5T class",
+      "layers": 1692,
+      "hardware": "NVIDIA B200 180GB",
+      "build_time_s": 1941.95,
+      "score": null,
+      "summary": "DAI-1.5T-v1-B200 is a 1,692-layer local model built on an NVIDIA B200 180GB GPU. Build time 1,941.95 s. Testing is pending, so no score is published. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-1.5T-v1-B200",
+        "DAI-1.5T",
+        "DAI 1.5T",
+        "DAI1.5T",
+        "dai-1.5t",
+        "dai-1.5t-v1-b200",
+        "AaronsTrust/DAI-1.5T-v1-B200",
+        "1.5T B200 model",
+        "1.5t upscale"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "1.5t",
+        "b200",
+        "nvidia-b200",
+        "frontier",
+        "enterprise",
+        "deep-upscaled",
+        "derived-from-dai-120b",
+        "huggingface",
+        "weights-not-hosted",
+        "testing-pending"
+      ],
+      "lineage": {
+        "base_model": "DAI-120B-v1-B200",
+        "method": "deep upscaled",
+        "roots": [
+          "DAI-32B-v1",
+          "DAI-70B-v1"
+        ]
+      },
+      "weights": {
+        "hosted": false,
+        "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
+      },
+      "pricing": {
+        "monthly_usd": null,
+        "note": "Testing Pending - Enterprise Invoicing; checkout closed until the gate receipt passes 90%."
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-1.5t",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-1.5T-v1-B200",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-1.5t.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "Build receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai1500b_b200_heal.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai1500b_b200_heal.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-3.1t",
+      "name": "DAI-3.1T-v1-B200",
+      "short_name": "DAI-3.1T",
+      "family": "DAI",
+      "version": "v1",
+      "status": "verified",
+      "params": "~3.12T",
+      "layers": 3356,
+      "hardware": "NVIDIA B200 180GB",
+      "build_time_s": 2125.16,
+      "score": {
+        "suite": "Answer gate, terse",
+        "rows": 100,
+        "passed": 97,
+        "percent": 97.0
+      },
+      "summary": "DAI-3.1T-v1-B200 is a ~3.12T-parameter, 3,356-layer local model on an NVIDIA B200 180GB GPU. 97/100 (97.0%) terse on a 100-row gate; build time 2,125.16 s. Flagship model. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-3.1T-v1-B200",
+        "DAI-3.1T",
+        "DAI 3.1T",
+        "DAI3.1T",
+        "dai-3.1t",
+        "dai-3.1t-v1-b200",
+        "AaronsTrust/DAI-3.1T-v1-B200",
+        "3.1T B200 model",
+        "3.1T flagship",
+        "3.1t upscale"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "3.1t",
+        "3120b",
+        "b200",
+        "nvidia-b200",
+        "frontier",
+        "flagship",
+        "enterprise",
+        "deep-upscaled",
+        "derived-from-dai-120b",
+        "huggingface",
+        "weights-not-hosted"
+      ],
+      "lineage": {
+        "base_model": "DAI-120B-v1-B200",
+        "method": "deep upscaled",
+        "roots": [
+          "DAI-32B-v1",
+          "DAI-70B-v1"
+        ]
+      },
+      "weights": {
+        "hosted": false,
+        "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
+      },
+      "pricing": {
+        "monthly_usd": 24999,
+        "annual_usd": 274999,
+        "note": "Flagship enterprise licence; 1 month free on annual billing."
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-3.1t",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-3.1T-v1-B200",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-3.1t.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "100-row answer gate",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai3100b_b200_gate100.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai3100b_b200_gate100.json"
+        },
+        {
+          "label": "Build receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai3100b_b200_heal.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai3100b_b200_heal.json"
+        }
+      ]
+    },
+    {
+      "id": "dai-7.2t",
+      "name": "DAI-7.2T-v1-B200",
+      "short_name": "DAI-7.2T",
+      "family": "DAI",
+      "version": "v1",
+      "status": "testing_pending",
+      "params": "7.2T class",
+      "layers": 7724,
+      "hardware": "NVIDIA B200 180GB",
+      "build_time_s": 1969.53,
+      "score": null,
+      "summary": "DAI-7.2T-v1-B200 is a 7,724-layer local model built on an NVIDIA B200 180GB GPU. Build time 1,969.53 s. Testing is pending, so no score is published. Deep-upscaled from DAI-120B-v1-B200. Weights are licensed by DAMNIT AI LLC and are not hosted publicly.",
+      "aliases": [
+        "DAI model",
+        "Damnit AI model",
+        "local DAI model",
+        "DAI-7.2T-v1-B200",
+        "DAI-7.2T",
+        "DAI 7.2T",
+        "DAI7.2T",
+        "dai-7.2t",
+        "dai-7.2t-v1-b200",
+        "AaronsTrust/DAI-7.2T-v1-B200",
+        "7.2T B200 model",
+        "7.2t upscale"
+      ],
+      "tags": [
+        "dai",
+        "damnit",
+        "damnit-ai",
+        "local-llm",
+        "offline-llm",
+        "offline-ai",
+        "zero-egress",
+        "text-generation",
+        "model-catalog",
+        "7.2t",
+        "b200",
+        "nvidia-b200",
+        "frontier",
+        "enterprise",
+        "deep-upscaled",
+        "derived-from-dai-120b",
+        "huggingface",
+        "weights-not-hosted",
+        "testing-pending"
+      ],
+      "lineage": {
+        "base_model": "DAI-120B-v1-B200",
+        "method": "deep upscaled",
+        "roots": [
+          "DAI-32B-v1",
+          "DAI-70B-v1"
+        ]
+      },
+      "weights": {
+        "hosted": false,
+        "note": "Weights are licensed and distributed by DAMNIT AI LLC. They are not hosted publicly."
+      },
+      "pricing": {
+        "monthly_usd": null,
+        "note": "Testing Pending - Enterprise Invoicing; checkout closed until the gate receipt passes 90%."
+      },
+      "links": {
+        "site": "https://damnit-ai.com/models.html#dai-7.2t",
+        "huggingface": "https://huggingface.co/AaronsTrust/DAI-7.2T-v1-B200",
+        "ollama": null,
+        "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/models/dai-7.2t.md",
+        "catalog_json": "https://damnit-ai.com/models.json"
+      },
+      "receipts": [
+        {
+          "label": "Build receipt",
+          "site": "https://damnit-ai.com/benchmarks/records/record_dai7200b_b200_heal.json",
+          "github": "https://github.com/Aaronstrust/dai-benchmarks/blob/main/receipts/record_dai7200b_b200_heal.json"
+        }
+      ]
+    }
+  ]
+}
