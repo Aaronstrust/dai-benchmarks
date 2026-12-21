@@ -1,0 +1,45 @@
+{
+  "format": "damnit-verification-receipt",
+  "schema_version": 1,
+  "record_id": "record_dai_au1_kernel",
+  "title": "DAI-AU-1 Kernel Ternary Inference - AMD EPYC 9V45 (4 vCPU), DAI-8B-v1",
+  "owner": "Damnit AI LLC",
+  "generated_at": "2026-12-12T04:56:00Z",
+  "status": "PUBLISHED",
+  "kernel": "DAI-AU-1 Kernel (native ternary build)",
+  "kernel_archive_sha256": "cb99700d0885e6153be5b249cbad520fa6eeb65fd76e10ef376563222bf06112",
+  "hardware": "AMD EPYC 9V45 (4 vCPU)",
+  "model": "DAI-8B-v1 (1.91 GiB DAIMOD01 ternary, 36 layers, hidden 4096, 399 tensors)",
+  "throughput_gbps": 13.33,
+  "harvested_gb": 366.57,
+  "harvest_duration_s": 27.5,
+  "weight_latency_ns": 0.04,
+  "speedup_vs_baseline": "13.75x weight-access latency (0.55 ns to 0.04 ns per weight), 1.02x A100 training throughput",
+  "boot_gate": "BOOT 0.52 s, GENERATE 4.152 s, arena=OK oval_wave=OK",
+  "throughput_note": "13.33 GB/s is the continuous bounded-arena weight-streaming pass of the same kernel on this host",
+  "ternary_boot_s": 0.52,
+  "ternary_generate_s": 4.152,
+  "wave_packer_speedup_q4": "1.11x",
+  "wave_packer_speedup_ternary": "2.00x",
+  "wave_packer_parity": "100% SHA-256 bit parity",
+  "model_sha256_q4": "1356ec56034b298f1f28869646ff65a431a396ad821f98b009d9ec785f93a250",
+  "model_sha256_ternary": "2508e435d1f486422477fa10d1c6dcf72ecf077fdb93dbb266cecafc4f9df348",
+  "model_bytes_q4": 4612504704,
+  "model_bytes_ternary": 2052996096,
+  "telemetry_source": "DAI-8B-v1 pipeline receipt, 2026-12-12T01:41:14Z",
+  "paired_metrics": {
+    "training_throughput": {
+      "baseline_tokens_per_second": 2994.9,
+      "optimized_tokens_per_second": 3042.2,
+      "speedup_x": 1.02,
+      "hardware": "NVIDIA A100 80GB, 153 steps of 16,384 tokens, seed 42",
+      "record": "/benchmarks/records/record_dai_au1_a100_8b.json"
+    },
+    "weight_access_latency": {
+      "baseline_ns_per_weight": 0.55,
+      "optimized_ns_per_weight": 0.04,
+      "speedup_x": 13.75,
+      "hardware": "AMD EPYC 9V45, 4 vCPU"
+    }
+  }
+}

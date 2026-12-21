@@ -2,11 +2,11 @@
   "format": "damnit-verification-receipt",
   "schema_version": 1,
   "record_id": "record_dai_au_pp1_kernel",
-  "title": "DAI-AU-PP-1 Kernel - 3-bank parity snapshot, single-bank rebuild, measured on real model containers",
+  "title": "DAI-AU-PP-1 Kernel - Deterministic fault-tolerant recovery snapshot, single-bank rebuild, measured on real model containers",
   "owner": "Damnit AI LLC",
   "generated_at": "2026-12-12T17:41:51Z",
   "status": "PUBLISHED",
-  "kernel": "DAI-AU-PP-1 (native, 3-bank XOR parity)",
+  "kernel": "DAI-AU-PP-1 (native, 3-bank deterministic parity)",
   "kernel_version": "1.0.0",
   "kernel_sha256": "38a5df8f54a2d11b34630a73788eeae12efc752628299daa22868531e3b77d48",
   "kernel_bytes": 54688,
@@ -73,7 +73,7 @@
   ],
   "verdict": "PASS",
   "reproduce": {
-    "how": "Hash the input, check that the 3-bank parity matches, zero one bank, rebuild it, hash again, and compare. The kernel hash above is the binary that produced these numbers.",
+    "how": "Hash the input, check that the fault-tolerant recovery matches, zero one bank, rebuild it, hash again, and compare. The kernel hash above is the binary that produced these numbers.",
     "probe_note": "Probe time includes the portable SHA-256 over the whole input, so it measures the digest and not disk speed."
   }
 }

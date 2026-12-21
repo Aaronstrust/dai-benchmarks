@@ -2,7 +2,7 @@
   "format": "damnit-verification-receipt",
   "schema_version": 1,
   "record_id": "record_oval_wave_epyc",
-  "title": "DAI-AU-1 Kernel Continuous Oval-Wave Flow - AMD EPYC 9V45 (4 vCPU), DAI-8B-v1",
+  "title": "DAI-AU-1 Kernel DAI-AU-1 Bounded-Arena Streaming - AMD EPYC 9V45 (4 vCPU), DAI-8B-v1",
   "owner": "Damnit AI LLC",
   "generated_at": "2026-12-11T22:50:09Z",
   "status": "PUBLISHED",
